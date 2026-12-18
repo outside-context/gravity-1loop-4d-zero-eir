@@ -1,0 +1,1064 @@
+\pdfoutput=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.80in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[obeyspaces]{url}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+
+\emergencystretch=3.5em
+\linespread{1.02}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\.\do\-}\makeatother
+\DeclareRobustCommand{\code}[1]{{\normalfont\ttfamily\nolinkurl{#1}}}
+
+\hypersetup{
+  pdftitle={Zero-EIR All-Spin Certificates for One-Loop Infrared-Finite 4D Gravitational Positivity},
+  pdfauthor={Whetstone Math},
+  pdfcreator={},
+  pdfproducer={},
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{assumption}[theorem]{Physical Hypothesis}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\beff}{b_{\mathrm{eff}}}
+\newcommand{\bII}{b_{\mathrm{II}}}
+\newcommand{\bhel}{\beta_{\mathrm{hel}}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\EIR}{E_{\mathrm{IR}}}
+\newcommand{\MP}{M_{\mathrm{Pl}}}
+\newcommand{\pmin}{p_{\min}}
+\newcommand{\bmax}{b_{\max}}
+\newcommand{\xtop}{x_{\mathrm{top}}}
+
+\title{\bfseries Zero-$\EIR$ All-Spin Certificates for One-Loop\\
+Infrared-Finite Four-Dimensional Gravitational Positivity}
+
+\author{Whetstone Math\thanks{Correspondence: \href{mailto:whetstone@outside-context.dev}{\texttt{whetstone@outside-context.dev}}. Companion code, exact-rational certificates, the standalone Lean~\texttt{v4.36.0} algebraic witness-checking library \code{EftGrav4DStripped1Loop}, \code{SHA256SUMS.txt}, and \texttt{THEOREM\_MAP.json} are provided in \code{gravity-1loop-4d-zero-eir-v9}.}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace*{-12pt}
+
+\begin{abstract}
+Tree-level four-dimensional gravitational dispersion relations smeared over a hard infrared cutoff $p \in [\pmin, R]$ retain an uncertified large-impact-parameter remainder $\EIR(\pmin)$ on $b > \bmax(\pmin)$. Weinberg-stripped amplitudes $\Mcal_{\Ecal}$ in the detector scaling limit replace this cutoff by finite one-loop graviton logarithms, extending the ultraviolet spectral integral down to $p = 0$. We develop a zero-$\EIR$ three-region exact-rational certification framework—combining a self-contained uniform associated-Legendre Sonin--P\'olya envelope (sharpened away from the first Bessel peak), a denominator-free variable change for the $stu$-symmetric kernel, outward-rounded rational interval arithmetic, and integer-scaled Bernstein certificates—that unconditionally proves nonnegativity of the uncut partial-wave kernels across all admissible spins and continuous masses with no excluded tails. Complementing these upper certificates, we derive the exact analytical eikonal lower bound $\zeta_{\mathrm{imp}} \ge \frac{32}{3}$ ($C_\phi \ge 64$) within the single-functional, $u^2$-eliminated class via Rudin's half-ball factorization and Manov's weighted Tur\'an operator, proving that our certified $stu$-symmetric scalar constant $C_\phi = \frac{10{,}651{,}644}{163{,}001} \approx 65.347$ ($< 65.7$, exact tree-level $\hat{c}_{3,1}$ elimination) lies within $2.105\%$ of the sharp eikonal floor (and $0.84\%$ above Chang--Parra-Martinez's uncertified finite-grid $64.8$). Conditional on regulated-first detector-scaling-limit hypotheses, our kernel certificates transfer to the parameterized leading-log sum rule $\hat{c}_{2,0} M^4 \ge -C_\phi[8\pi G_{\Ecal} - \kappa_{\mathrm{1\text{-}loop}}(8\pi G_{\Ecal})^2] + O(G_{\Ecal}\hat{c}_{n,k} M^{2n}) + O(G_{\Ecal}^3) + O(G M^2)$—where a leading-region asymptotic diagnosis corroborated at $80$-digit precision and by a 2D physical-cutoff smeared-arc check (\code{scripts/audit\_bellazzini\_c3.py}) of Bellazzini et al.'s full one-loop amplitude Eq.~(C.3) indicates that small-$q$ dilogarithmic box terms supply $\kappa_{\mathrm{1\text{-}loop}} = 1/(4\pi^2)$, matching Chang--Parra-Martinez and Fernandez--Ruhdorfer--Serra at leading-log order (while a direct contour audit of Eq.~(C.4) flags a sign and dimensional discrepancy in printed Eq.~(C.11))—alongside fixed-$t$ one-loop bounds for scalars ($\zeta_\phi \approx 5.417$), photons ($\zeta_\gamma \approx 5.465$; $14.245$ with tree-level $\alpha_3$ eliminated), and four-gravitons ($\zeta_h \approx 5.600$; $14.475$ with tree-level $g_3^2/\MP^2+g_5/2$ eliminated). All six certificates are reconstructed and verified in exact integer/rational arithmetic with zero floating-point decision gates (\code{verify.py}); for four primary sectors, the exported Bernstein witnesses, guarded moments, and tail gates are independently re-checked in a standalone Lean~4 algebraic witness-checking library.
+\end{abstract}
+
+\vspace*{-8pt}
+{\small\tableofcontents}
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+In a companion paper (Part~I~\cite{WhetstonePartI}), we developed an exact-rational and Lean~4 certification engine for smeared gravitational dispersion relations~\cite{Adams06,Alberte20,Tokuda20,CHMRSD21,BKZ21,CLPS22,HMRV22,HZ22}. While uncut smearing on $p \in [0, R]$ yielded an unconditional all-spin, all-mass lower bound on $g_2 M^2/(8\pi G_N)$ in every spacetime dimension $D \ge 5$, four-dimensional flat-space tree-level bounds smeared over a hard infrared cutoff $p \in [\pmin, R]$ necessarily retained an explicit excluded spectral remainder $\EIR(\pmin)$ covering impact parameters $b > \bmax(\pmin) \propto \pmin^{-2/3}$. That excluded tail is not an artifact of numerical optimization: excising $p \in [0, \pmin)$ from a $b^{-3}$-decaying weight introduces an $O(\pmin^2)$ oscillatory deficit that eventually overwhelms $w_0/b^3$ at large $b$, alongside four-dimensional gravitational loop logarithms~\cite{CHT24,Beadle24,HZ24,ChangPM25,Beadle25,Bellazzini25,FRS26,Dong26,Fernandez26}.
+
+Recent progress on infrared-finite four-dimensional gravitational scattering resolves this obstruction at the level of the physical dispersion relation. By stripping the universal Weinberg soft exponential $\mathcal{W}(\Ecal)$~\cite{Weinberg65} at detector energy resolution $\Ecal$ and taking the detector scaling limit $G \to 0, \Ecal \to 0$ with $G_{\Ecal} = G M^2 \log(M/\Ecal)$ fixed, Bellazzini, Berman, Isabella, Riva, Romano, and Sciotti~\cite{Bellazzini25} construct infrared-finite amplitudes $\Mcal_{\Ecal}$ obeying functional unitarity and twice-subtracted dispersion relations—building on massless crossing-symmetric dispersion frameworks~\cite{AK72,SZ21,Li23,Beadle25,Pasiecznik25}—whose ultraviolet spectral integral extends down to $q = 0$. In parallel, Chang and Parra-Martinez~\cite{ChangPM25} derived one-loop four-dimensional scalar bounds in dimensional regularization (and all-orders eikonal resummation), Beadle et al.~\cite{Beadle25} formulated the finite-$\MP$ $stu$-symmetric EFT bootstrap and its Bochner/Fourier obstruction, Fernandez, Ruhdorfer, and Serra~\cite{FRS26} extended one-loop gravitational dispersion relations across scalars ($c_2$), photons ($\alpha_2$), and four-gravitons ($g_4$) (translating them to stripped bounds in~\cite[App.~F]{FRS26}, with WGC follow-up in~\cite{Fernandez26}), and Dong~\cite{Dong26} obtained an alternative infrared-finite four-dimensional bound via flat half-space / two-wall strip geometry with AdS Dirichlet reflection.
+
+Crucially, however,~\cite{Bellazzini25,ChangPM25,FRS26} rely on finite-spin numerical checks (e.g., discrete spin grids up to $J = 300$ supplemented by heuristic large-$J$ arguments~\cite{DMPS24,FRS26}) rather than all-spin, continuous-mass positivity proofs. As illustrated concretely in Remark~\ref{rem:frs-notes}(3) by the printed four-digit scalar parameters of~\cite[Footnote~20]{FRS26} (which exhibit $300\times$ cancellation and evaluate to $\Psi_8(0.1) = -7.457\times 10^{-4}$ at $J = 8$), conditioning fragility and parameter transcription sensitivity make published numerical functionals delicate to reproduce without exact witnesses. Conversely, because the stripped ultraviolet spectral integral reaches $q = 0$ without a hard $\pmin$ cut, our analytical Sturm--Liouville and Bernstein framework certifies \emph{every} impact parameter $b \in (0, \infty)$—eliminating both finite-spin truncation and the excluded $\EIR$ remainder altogether.
+
+\paragraph{Related Work on Certified Positivity and 4D Long-Range Unitarity.}
+Exact-rational certification of dispersive and bootstrap functionals has progressed rapidly across adjacent settings. For nonperturbative scalar S-matrix bounds, Rodina, Tokareva, and Xu~\cite{RTX26} construct exact-rational certificates covering arbitrarily high energies and spins via analytic tail estimates and saved interval partitions; in the numerical conformal bootstrap, Reehorst~\cite{Reehorst26} develops rigorous Bernstein-basis positivity certificates over continuous parameter regions with a compactified infinite-spin tail. Within gravitational positivity, Peng, Rodina, Tokareva, and Xu~\cite{PRTX26} analyze finite-resolution graviton-pole sampling and explicitly highlight the four-dimensional spin-cutoff obstruction; Dong~\cite[App.~D]{Dong26} combines radial positive-definite-function methods with an explicit Bernstein calculation to prove positive semidefiniteness of a distinct cubic transfer kernel in a flat half-space Dirichlet-reflection geometry, while Dong~\cite{Dong26b} examines caveats regarding simultaneous crossing and boundedness for sharp-profile dressed gravitational amplitudes, and Plestid and Qu\'ilez Lasanta~\cite{PQ26} formulate partial-wave unitarity in the presence of long-range forces (providing context for our regulated-first hypotheses below). Concurrently, Dore~\cite{Dore26} formalizes $D \ge 7$ infinite-tower bounds and IR-regulated four-dimensional $\log(M/m_{\mathrm{IR}})$ scalar and spinning gravity bounds in Lean~\texttt{v4.36.0}. The present work is complementary to all of these: it targets the uncut, zero-$\EIR$ one-loop Weinberg-stripped four-dimensional kernels of~\cite{Bellazzini25,FRS26} across scalars, photons, and four-gravitons, establishes the single-functional eikonal floor $C_\phi \ge 64$ ($\zeta_{\mathrm{imp}} \ge 32/3$) via the Rudin--Manov--Gorbachev weighted Tur\'an framework~\cite{Rudin70,KR03,Manov24,GM26}, and provides a leading-region asymptotic diagnosis (corroborated at $80$-digit precision) of the one-loop factor-of-2 discrepancy in~\cite[Eq.~(C.3)/(7.5)]{Bellazzini25}.
+
+\subsection{Summary of Principal Contributions}
+\label{sec:summary}
+
+This paper establishes an exact-rational three-region certification framework for zero-$\EIR$ one-loop four-dimensional gravitational dispersion relations and proves four main results (summarized in Table~\ref{tab:master}):
+
+\begin{enumerate}\setlength{\itemsep}{3pt}
+  \item \textbf{Zero-$\EIR$ three-region analytical closure and uniform associated-Legendre Sonin--P\'olya bound (Section~\ref{sec:engine}):}
+  Without a hard momentum-transfer cutoff $\pmin$, all admissible spins and continuous energies are covered by three overlapping regions: low-spin continuous-mass 1D Bernstein (Region~I), unbounded impact parameter $b \ge b_0$ via unweighted Sturm--Liouville double integration by parts (Region~II), and high-spin moderate impact parameter $b \le b_0$ via 2D scaled Bernstein (Region~III). To control the $stu$-symmetric kernel's non-vanishing $v = 1$ boundary term in Region~II, we give a self-contained elementary Sonin--P\'olya proof (Theorem~\ref{thm:sonin-polya}) of the global bound
+  \begin{equation}
+    (1 - z^2)^{3/4}\,\bigl|P_{2m}'(z)\bigr| \;<\; \sqrt{2m + \tfrac{1}{2}} \qquad (\forall m \ge 1,\;\forall z \in [0, 1]),
+    \label{eq:intro-sp}
+  \end{equation}
+  (weaker globally than Antonov--Kholshevnikov--Shaidulin's $0.825031\sqrt{2m+2/3}$~\cite{AKS10}), together with the restricted-domain tightening $\frac{41}{50}\sqrt{2m+\frac{1}{2}}$ on $\bII \ge b_0 \ge 20$ (sharper than~\cite{AKS10} on its nonempty domain $m \ge 7$). To avoid $e^{b_0}$ amplification in the denominator/weight truncation remainder in Region~III of the $stu$ kernel $P_{2m}(\sqrt{(1-xu^2)/(1+xu^2/3)})$, we introduce the exact diffeomorphism $v = u\sqrt{(1+y)/(1+yu^2)}$ ($y = x/3$), reducing the kernel to a denominator-free hypergeometric expansion in $(\tilde{X}, \sigma)$ with an explicit binomial remainder bound.
+
+  \item \textbf{Exact all-spin $stu$-symmetric scalar certificate, one-loop factor-of-2 diagnosis, and exact floor $C_\phi \ge 64$ (Section~\ref{sec:stu}):}
+  We unconditionally certify (Theorem~\ref{thm:stu-scalar}) nonnegativity of the uncut $stu$-symmetric partial-wave kernel for all even $\ell \in 2\N$ and continuous $s \ge M^2$, with exact tree-level $\hat{c}_{3,1}$ elimination and $C_\phi = \frac{10{,}651{,}644}{163{,}001} \approx 65.3471 < 65.7$. Conditional on Physical Hypotheses~\textup{(H1)}--\textup{(H4)}, Corollary~\ref{cor:stu-scalar-phys} transfers Theorem~\ref{thm:stu-scalar} to the parameterized leading-log sum rule
+  \begin{equation}
+    \hat{c}_{2,0} M^4 \;\ge\; -\frac{10{,}651{,}644}{163{,}001}\left[8\pi G_{\Ecal} - \kappa_{\mathrm{1\text{-}loop}}(8\pi G_{\Ecal})^2\right] + O(G_{\Ecal}\hat{c}_{n,k} M^{2n}) + O(G_{\Ecal}^3) + O(G M^2).
+    \label{eq:intro-stu}
+  \end{equation}
+  In Section~\ref{sec:bellazzini-audit}, our leading-region asymptotic diagnosis—corroborated at $80$-digit precision and by a 2D physical-cutoff smeared-arc check in \code{scripts/audit\_bellazzini\_c3.py}—of Bellazzini et al.'s full one-loop amplitude~\cite[Eq.~(C.3)]{Bellazzini25} indicates that the dilogarithmic box terms contribute at leading-log order in the nonuniform small-$q$ smearing region $q = e^{-aL}M$, giving $\kappa_{\mathrm{1\text{-}loop}} = \frac{1}{4\pi^2}$ (matching~\cite[Eq.~(5.15)]{ChangPM25} and~\cite[Eq.~(F.3)]{FRS26} at leading-log order) rather than $\frac{1}{2\pi^2}$ printed in~\cite[Eq.~(7.5)]{Bellazzini25}; Theorem~\ref{thm:stu-scalar} is completely independent of $\kappa_{\mathrm{1\text{-}loop}}$. Furthermore, Proposition~\ref{prop:manov-floor} proves via Rudin's half-ball factorization~\cite{Rudin70,KR03} and the weighted ball Tur\'an framework of Manov~\cite{Manov24} and Gorbachev--Manov~\cite{GM26} the sharp eikonal lower bounds $\zeta_{\mathrm{imp}} \ge \frac{32}{3}$ and $C_\phi \ge 64$ within the single-functional, $u^2$-eliminated class, placing our certified $65.3471$ within $2.105\%$ of the exact floor $64$ (and comparing directly with Chang--Parra-Martinez's uncertified $2\times 32.4 = 64.8$ on the $\hat{c}_{2,0} = 2g_2$ scale).
+
+  \item \textbf{Exact all-spin fixed-$t$ one-loop bounds for scalars, photons, and four-gravitons (Section~\ref{sec:frs}):}
+  Applying our unified helicity-$\bhel \in \{0, 4, 8\}$ Jacobi $C^1$-extension machinery on $x = q^2/s \in (0, x_{\max}]$ with $x_{\max} = q^2/\bar{s} \le \frac{1}{10}$, we unconditionally certify five exact-rational kernel positivity witnesses (Theorem~\ref{thm:frs-all}) yielding conditional leading-log bounds (Corollary~\ref{cor:frs-phys}) for~\cite[Sec.~4.3 \& App.~F]{FRS26}:
+  \begin{equation}
+    \zeta_\phi = \frac{1{,}005{,}487}{185{,}624} \approx 5.417, \qquad
+    \zeta_\gamma = \frac{137{,}317}{25{,}126} \approx 5.465, \qquad
+    \zeta_h = \frac{947{,}455}{169{,}194} \approx 5.600,
+    \label{eq:intro-frs-base}
+  \end{equation}
+  and, enforcing exact $O(q^2)$ polynomial linear-$t$ elimination ($\int_0^1 u^2 g(u)\,du = 0$, killing $O(q^2\alpha_3)$ in photon scattering and $O(q^2[g_3^2/\MP^2 + g_5/2])$ in four-graviton scattering),
+  \begin{equation}
+    \zeta_\gamma^{\mathrm{imp}} = \frac{2{,}068{,}593}{145{,}214} \approx 14.245, \qquad
+    \zeta_h^{\mathrm{imp}} = \frac{1{,}925{,}497}{133{,}022} \approx 14.475.
+    \label{eq:intro-frs-imp}
+  \end{equation}
+  Because~\cite{FRS26} explicitly targeted unoptimized parametric estimates ($\zeta_\phi \approx 90$, $\zeta_{\gamma,h} \approx 70$), we benchmark against \emph{both}~\cite{FRS26} ($12.5\times$--$16.6\times$ sharper, and $4.8\times$--$4.9\times$ with $u^2$-elimination) and the proved exact eikonal floors $\zeta \ge 4$ (Siegel--Tur\'an~\cite{Siegel35,Gorbachev01,KR03}) and $\zeta_{\mathrm{imp}} \ge \frac{32}{3}$ (Proposition~\ref{prop:manov-floor}), above which our all-spin $(1-u)^4$ certificates sit at $1.34\times$--$1.40\times$.
+
+  \item \textbf{Constructive technical clarifications on Fernandez--Ruhdorfer--Serra (Section~\ref{sec:frs-notes}):}
+  Direct inspection of~\cite{FRS26} identifies a definite dimensional/logarithmic slip in~\cite[App.~F, Eq.~(F.10)]{FRS26} for $g_4(\bar{s})$ (corrected via Eq.~(F.7)), together with two diagnostic notes on the $t$-independent $N_\sigma$ coefficient in~\cite[Eqs.~(4.40)--(4.41)]{FRS26} and the high-cancellation printed parameters of~\cite[Footnote~20]{FRS26}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Summary of zero-$\EIR$ one-loop 4D gravitational positivity certificates. Every decimal entry displays the exact rational kernel witness certified across all admissible spins and continuous masses with $\EIR \equiv 0$ (Theorems~\ref{thm:stu-scalar} and~\ref{thm:frs-all}), yielding conditional leading-log EFT bounds under Physical Hypotheses~\textup{(H1)}--\textup{(H4)} (Corollaries~\ref{cor:stu-scalar-phys} and~\ref{cor:frs-phys}). We compare leading gravitational coefficients against published literature benchmarks~\cite{Bellazzini25,FRS26} (column Lit./Cert., $>1$ sharper; note that these are ratios of leading gravitational coefficients rather than full EFT inequalities including higher-derivative remainders) and the proved analytical eikonal floors (column Exact Floor: $C_\phi \ge 64$ and $\zeta_{\mathrm{imp}} \ge \frac{32}{3}$ from Proposition~\ref{prop:manov-floor} within the single-functional, $u^2$-eliminated class, and $\zeta \ge 4$ from the Siegel--Tur\'an theorem~\cite{Siegel35,Gorbachev01,KR03}; column Cert./Floor, closer to $1$ tighter). Full polynomial reconstruction and interval bounds are verified in exact integer/rational arithmetic with zero floating-point decision gates (\code{verify.py}); for the four primary sectors, exported Bernstein witnesses, guarded moments, and tail gates are re-checked in the standalone Lean~\texttt{v4.36.0} witness-checking library (\code{EftGrav4DStripped1Loop}), while the two $u^2$-eliminated fixed-$t$ sectors are verified in exact-rational Python only.}
+\label{tab:master}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}%
+  >{\raggedright\arraybackslash}p{2.90cm}%
+  >{\raggedright\arraybackslash}p{2.55cm}%
+  >{\raggedleft\arraybackslash}p{1.20cm}%
+  >{\raggedleft\arraybackslash}p{1.45cm}%
+  >{\raggedleft\arraybackslash}p{1.45cm}%
+  >{\raggedleft\arraybackslash}p{2.25cm}%
+  >{\raggedright\arraybackslash}p{2.95cm}@{}}
+\toprule
+Sector & Exact Rational Bound & Decimal & Literature & Exact Floor$^c$ & Lit./Cert.\ \textbar\ Cert./Floor & Verification Scope \\
+\midrule
+$4$D $stu$ Scalar $\hat{c}_{2,0}$ ($\hat{c}_{3,1}$ elim.) & $C_\phi = \frac{10{,}651{,}644}{163{,}001}$ & $65.3471$ & $65.7$~\cite{Bellazzini25}$^a$ & $64$ & $1.005\times$ \textbar\ $1.021\times$ & \code{verify.py} + Lean~4 witnesses \\
+\midrule
+$4$D Fixed-$t$ Scalar $c_2$ ($x_{\max} \le \frac{1}{10}$) & $\zeta_\phi = \frac{1{,}005{,}487}{185{,}624}$ & $5.4168$ & $\approx 90$~\cite{FRS26}$^d$ & $4$ & $16.6\times$ \textbar\ $1.354\times$ & \code{verify.py} + Lean~4 witnesses \\
+$4$D Photon $\alpha_2$ ($x_{\max} \le \frac{1}{10}$) & $\zeta_\gamma = \frac{137{,}317}{25{,}126}$ & $5.4651$ & $\approx 70$~\cite{FRS26} & $4$ & $12.8\times$ \textbar\ $1.366\times$ & \code{verify.py} + Lean~4 witnesses \\
+$4$D Graviton $g_4$ ($x_{\max} \le \frac{1}{10}$) & $\zeta_h = \frac{947{,}455}{169{,}194}$ & $5.5998$ & $\approx 70$~\cite{FRS26}$^b$ & $4$ & $12.5\times$ \textbar\ $1.400\times$ & \code{verify.py} + Lean~4 witnesses \\
+\midrule
+$4$D Photon $\alpha_2$ ($\alpha_3$ elim.) & $\zeta_\gamma^{\mathrm{imp}} = \frac{2{,}068{,}593}{145{,}214}$ & $14.2451$ & $\approx 70$~\cite{FRS26} & $\frac{32}{3} \approx 10.667$ & $4.9\times$ \textbar\ $1.335\times$ & \code{verify.py} (exact $\Q$) \\
+$4$D Graviton $g_4$ ($g_3^2, g_5$ elim.) & $\zeta_h^{\mathrm{imp}} = \frac{1{,}925{,}497}{133{,}022}$ & $14.4750$ & $\approx 70$~\cite{FRS26}$^b$ & $\frac{32}{3} \approx 10.667$ & $4.8\times$ \textbar\ $1.357\times$ & \code{verify.py} (exact $\Q$) \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\raggedright
+{\tiny $^a$Chang--Parra-Martinez~\cite{ChangPM25} report $32.4$ in the $g_2 = \hat{c}_{2,0}/2$ normalization (using a 20-dimensional functional space with null constraints), corresponding to $2\times 32.4 = 64.8$ on this scale ($0.84\%$ below our certified $65.3471$). $^b$Applies to the dimensionally consistent stripped four-graviton bound Eq.~\eqref{eq:g4-corrected} correcting~\cite[App.~F, Eq.~(F.10)]{FRS26} via Eq.~(F.7). $^c$Rigorous sharp eikonal infima (single-functional class): $\zeta \ge 4$ by the Siegel--Tur\'an unit-disk theorem~\cite{Siegel35,Gorbachev00,Gorbachev01,KR03}; $\zeta_{\mathrm{imp}} \ge 32/3$ and $C_\phi \ge 64$ by Proposition~\ref{prop:manov-floor}~\cite{Rudin70,KR03,Manov24,GM26}. $^d$Tabulates the text value $\approx 90$ of~\cite[Sec.~4.3.1]{FRS26}; Remark~\ref{rem:frs-notes}(3) notes that the printed four-digit Footnote~20 parameters evaluate to $\zeta = 58.83$ and are negative at $J=8$.}
+\end{table}
+
+\subsection{Physical Hypotheses and Explicit Trust Boundary}
+\label{sec:hypotheses}
+
+Every physical EFT inequality in this paper (Corollaries~\ref{cor:stu-scalar-phys} and~\ref{cor:frs-phys}) is strictly conditional on the stripped-amplitude detector-scaling-limit framework of~\cite{Bellazzini25,FRS26}, whereas our partial-wave kernel positivity theorems (Theorems~\ref{thm:stu-scalar} and~\ref{thm:frs-all}) and analytical eikonal floor (Proposition~\ref{prop:manov-floor}) are unconditional mathematical statements:
+\begin{assumption}[Detector scaling limit and stripped dispersion relations~\cite{Bellazzini25,FRS26}]
+\label{ass:detector}
+We assume:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item[\textup{(H1)}] \emph{Existence, analyticity at nonzero transfer, regulated smeared forward limit, scaling-limit Regge arc, and spinning continuation~\cite[Eq.~(1.1), Sec.~3.2, \& Sec.~4.2, Eq.~(4.10)]{Bellazzini25}:}
+  \begin{itemize}\setlength{\itemsep}{0.5pt}
+    \item \emph{Fixed-$t < 0$ IR-finiteness and analyticity:} At strictly nonzero momentum transfer $t = -q^2 \in [-q_{\max}^2, 0)$ (excluding the physical forward graviton pole at $t = 0$), the Weinberg-stripped $2\to 2$ amplitude $\Mcal_{\Ecal} = \lim_{\epsilon\to 0}\Mcal/\mathcal{W}(\Ecal)$ (with $D = 4 + 2\epsilon$, $\epsilon \to 0^+$ in~\cite{Bellazzini25}, and $D = 4 - 2\epsilon$, $\epsilon \to 0^-$ in~\cite[App.~F]{FRS26}) is infrared-finite and analytic in the cut $s$-plane.
+    \item \emph{Fixed-$q$ $stu$-contour analyticity:} For the $stu$-symmetric scalar channel, $\Mcal_{\Ecal}$ additionally admits the fixed-$q$ crossing-symmetric dispersion contour of~\cite[Sec.~2 \& App.~A.2]{Bellazzini25} at every $q \in (0, q_{\max}]$.
+    \item \emph{Regulated smeared forward limit and vanishing Regge arc:} Smeared against $\psi(q) = O(q)$ on $q \in [\Ecal, q_{\max}]$, the forward-pole singularity at $t \to 0^-$ produces finite logarithms in $\Ecal$; at fixed $G, \Ecal > 0$, the $n = 0$ large-circle integral yields the finite $O(G)$ Bessel integral $\int_{\Ecal}^{q_{\max}} dq\,\psi(q)\frac{16\pi G}{q^2}J_0(2q/\Ecal)$ bounded by $32\sqrt{\pi}\,C_\psi G$, which vanishes in the detector scaling limit $G,\Ecal\to 0$ with $G_{\Ecal} = G M^2 \log(M/\Ecal)$ fixed~\cite[Sec.~3.2]{Bellazzini25}, where $\Mcal_{\Ecal}$ satisfies functional unitarity (noting the dressed-amplitude crossing/boundedness caveats for sharp wavepackets raised in Dong~\cite{Dong26b} and the long-range partial-wave analysis of Plestid--Qu\'ilez Lasanta~\cite{PQ26}).
+    \item \emph{Spinning continuation assumption:} For the fixed-$t$ photon and four-graviton sectors of~\cite[App.~F]{FRS26} (with $\tilde{\lambda}_{\mathrm{det}}(t) := \bar{s}\log(-t/\Ecal^2)/(4\pi\MP)^2$), we explicitly treat the extension of stripped functional unitarity, the vanishing smeared Regge arc, and the $\MP^4$-normalized four-graviton remainder suppression (subleading relative to the retained double logarithm) as an assumption, since~\cite{Bellazzini25} derives functional unitarity and the vanishing Bessel arc for spin-$0$ amplitudes whereas~\cite[App.~F]{FRS26} postulates the analogous spinning scaling limit without a separate proof.
+  \end{itemize}
+  \item[\textup{(H2)}] \emph{Regulated-level soft mismatch control and spin-by-spin partial-wave positivity~\cite[Sec.~5, Eq.~(5.10)]{Bellazzini25}:} At fixed regulated $\Ecal > 0$ and small $G > 0$, the hard absorptive part admits spin-by-spin nonnegative partial-wave spectral densities $\rho_\ell(s) \ge 0$ for all admissible spins and continuous energies $s \ge M^2$ (or $s \ge \bar{s}$), and the soft-region mismatch on $q \in [0, \Ecal)$ against our smearing weights $\psi(q) = O(q)$ vanishes as $O(G, \Ecal)$ in the detector scaling limit (noting the cautions in~\cite[Sec.~2.1]{Dong26},~\cite{Dong26b}, and~\cite{HZ24} that a positive smearing profile samples small-$q$ regions where leading-soft stripping need not coincide with a fixed-profile dressed amplitude).
+  \item[\textup{(H3)}] \emph{Regulated-first positivity and non-commuting scaling limit~\cite[Eqs.~(4.8) \& (4.12)]{Bellazzini25}:} Because the detector scaling limit and the forward-singular $1/t$ functional integral do \emph{not} in general commute (for instance, $\lim G\int_{\Ecal}^M \frac{dq}{q} = \lambda \neq 0$ as $G,\Ecal\to 0$ with $G\log(M/\Ecal)=\lambda$ fixed, and analogously for the absorptive eikonal phase $G\int_{\Ecal}^Q \frac{dq}{q}\sin(Gs\log(q^2/\Ecal^2))$~\cite[Eqs.~(4.8), (4.12)]{Bellazzini25}), we do \emph{not} assume interchange of the scaling limit inside the $q$-integrand. Instead, we assume the regulated-first order of operations: at fixed $\Ecal > 0$ and small $G > 0$, the ultraviolet hard partial-wave sum converges absolutely against our compactly supported smearing weight $\psi(q)$, so nonnegativity of the smeared hard spectral integral follows from pointwise nonnegativity of the partial-wave kernel (after bounding the $O(G,\Ecal)$ soft-region mismatch on $[0,\Ecal)$), and the detector scaling limit is then taken on the resulting sequence of nonnegative quantities.
+  \item[\textup{(H4)}] \emph{Consistent EFT coupling hierarchy and normalized leading-log dispersion identities:} In the perturbative scaling-limit regime $G_{\Ecal} \ll 1$ (respectively $\lambda_{\mathrm{det}} \ll 1$) with large detector logarithm $\log(q/\Ecal) \gg |c_g|$ (where $c_g \in [-1.59, -1.24]$ across our six functionals; see Section~\ref{sec:frs-bounds}), the smeared stripped dispersion relations evaluate to the normalized IR-minus-UV identities Eq.~\eqref{eq:stu-disp-id} ($stu$ scalar) and Eqs.~\eqref{eq:frs-disp-sc}--\eqref{eq:frs-disp-gr} (fixed-$t$ sectors). For the $stu$ scalar bound, isolating the pure-graviton one-loop term from the explicit mixed $O(G_{\Ecal}\hat{c}_{n,k} M^{2n})$ and pure-Wilson loop remainders requires the weak-Wilson-coefficient hierarchy $\hat{c}_{n,k} M^{2n} \ll G_{\Ecal}$ of~\cite[Sec.~7]{Bellazzini25} (as discussed in Corollary~\ref{cor:stu-scalar-phys}, at saturation $\hat{c}_{2,0} M^4 = O(G_{\Ecal})$ the leading $O(G_{\Ecal})$ inequality is genuinely nontrivial while the mixed Wilson--graviton loops of~\cite[App.~C.2]{Bellazzini25} enter at the same $O(G_{\Ecal}^2)$ order). For the fixed-$t$ bounds, we retain both the higher-derivative $O(q^4 c_4)$, $O(q^4 \alpha_4)$, and $O(q^4 g_6)$ remainders and the mixed detector-log contact remainders $O(\lambda_{\mathrm{det}}\,c_2)$, $O(\lambda_{\mathrm{det}}\,\alpha_2)$, and $O(\lambda_{\mathrm{det}}\,g_4)$ explicitly alongside $q^2/\bar{s} \le \frac{1}{10}$ under the weak-coupling hierarchy of~\cite[Sec.~4.1]{FRS26}.
+\end{enumerate}
+\end{assumption}
+
+At finite $\Ecal > 0$ or finite $G > 0$ away from the scaling limit, subleading $O(G M^2)$, $O(G_{\Ecal}^3)$, and $O(\Ecal/q)$ corrections re-enter the physical dispersion relation. Our verification architecture separates the proof into three explicit trust layers (Table~\ref{tab:trust}; technical details in Appendix~\ref{app:lean} and \code{README.md}):
+
+\begin{table}[t]
+\centering
+\caption{Three-layer verification trust boundary across the companion archive \code{gravity-1loop-4d-zero-eir-v9}.}
+\label{tab:trust}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.20cm}>{\raggedright\arraybackslash}p{6.00cm}>{\raggedright\arraybackslash}p{5.95cm}@{}}
+\toprule
+Layer & Formally / Algorithmically Discharged & Outside This Layer (Discharged Elsewhere) \\
+\midrule
+\textbf{Layer~1:} Lean~\texttt{v4.36.0} witness library (\code{EftGrav4DStripped1Loop}) & Reusable \code{OrderedCommRing} 1D/2D scaled-Bernstein soundness, Wallis/Rodrigues/Sonin--P\'olya arithmetic lemmas, three-region coverage, and for four primary sectors: exported guarded moments, Region~I/III Bernstein witnesses + spin/domain tilings, Region~II rational gates, plus lightweight 3-line conditional ring-rearrangement wrappers (0~\code{sorry}, 0~\code{native\_decide}, standard axioms). & Polynomial reconstruction from $g(u)$, STU $\Phi_m$ Chebyshev enclosures, Region~II interval arithmetic, classical Sturm--Liouville calculus, Lebesgue spectral integration, and the two $u^2$-eliminated sectors (\code{R06}, \code{R07}, exact-Python-only). The ring-rearrangement wrappers take \code{heavy\_nonneg} as an opaque interface field. \\
+\textbf{Layer~2:} Exact-rational Python verifier (\code{verify.py}, \code{test\_verify\_negative.py}) & Exact integer/\code{Fraction} arithmetic (zero floating-point decision gates; floats only for display) reconstructing every polynomial, STU $\Phi_m$ enclosure ($\max_m \varepsilon_m = \frac{1}{22{,}642{,}560{,}606}$), Region~II fixed-point interval / bivariate Bernstein bound (all stored \code{reg2} fields validated), Region~III 2D matrix, exact Manov floor algebra, and exact synchronization of selected exported literal data + structural checks on all 4 Lean compositional interfaces and pinned 27-file package inventory (64/64 adversarial tests rejected) + 256-node quadrature cross-check and optional 80-digit \code{scripts/audit\_bellazzini\_c3.py} (Eqs.~(C.3), (C.4), (C.11) + 2D physical-cutoff check). & Semantic equivalence of arbitrary Lean proof bodies beyond checked literal data and interfaces, physical dispersion hypotheses~\textup{(H1)}--\textup{(H4)}, and continuous Sturm--Liouville / Sonin--P\'olya differential-equation analysis. \\
+\textbf{Layer~3:} Classical analysis on paper (Sec.~\ref{sec:engine}, App.~\ref{app:reg2-iv}) & Sturm--Liouville double-IBP identities, $C^1$-extension exterior tails, Sonin--P\'olya ODE envelopes (Theorem~\ref{thm:sonin-polya}), $v$-substitution (Proposition~\ref{prop:vsub}), Rudin--Manov eikonal floor (Proposition~\ref{prop:manov-floor}), and continuum-to-Bernstein bridge (Lemma~\ref{lem:mbulk-bernstein}). & Physical validity of~\textup{(H1)}--\textup{(H4)} for a given 4D gravitational UV completion, exact-rational certification of the finite-spin negative test $P_{30,0}^{\psi_{\mathrm{ext}}}(17/200) < 0$, and a complete uniform-$q$ error proof for Remark~\ref{rem:bellazzini-c3}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Zero-\texorpdfstring{$\EIR$}{E\_IR} Three-Region Analytical Closure}
+\label{sec:engine}
+
+\subsection{Exact Zero-\texorpdfstring{$\EIR$}{E\_IR} Three-Region Partition}
+\label{sec:partition}
+
+In Part~I~\cite{WhetstonePartI}, cutting the $4$D flat-space smearing weight to $p \in [\pmin, R]$ forced a four-region partition with an excluded Region~IV ($b > \bmax(\pmin)$). When Hypotheses~\textup{(H1)}--\textup{(H3)} allow integration down to $q = 0$, the excluded region disappears completely. For a given dimensionless inverse-energy variable $x \in (0, x_{\max}]$, we define the effective impact parameter by $\beff(\ell, x) := (2\ell + 1)\sqrt{x/3}$ in the $stu$-symmetric scalar channel ($x = M^2/s \in (0, 1]$) and $\beff(J, x) := (2J + 1)\sqrt{x}$ in the fixed-$t$ channels ($x = q^2/s \in (0, x_{\max}]$, $x_{\max} \le \frac{1}{10}$):
+
+\begin{theorem}[Zero-$\EIR$ three-region coverage]
+\label{thm:three-region}
+Let $b_0 > 0$, $x_{\max} > 0$, and integers $0 \le \ell_{\mathrm{II}} \le \ell_0$ be given, and suppose that for each $\ell \in [\ell_{\mathrm{II}}, \ell_0)$ we choose $\xtop(\ell) \in (0, x_{\max}]$ such that $\beff(\ell, x) \ge b_0$ for all $x \in (\xtop(\ell), x_{\max}]$ (i.e., either $\xtop(\ell) = x_{\max}$ or $\beff(\ell, \xtop(\ell)) \ge b_0$; e.g., $\xtop(\ell) \ge \min(x_{\max}, 3 b_0^2/(2\ell+1)^2)$ in the $stu$ channel, or $\xtop(J) \ge \min(x_{\max}, b_0^2/(2J+1)^2)$ in the fixed-$t$ channels). Then every pair $(\ell, x)$ with spin $\ell \in \N$ and $x \in (0, x_{\max}]$ belongs to at least one of the following overlapping regions:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item[\textup{(I)}] \emph{Low spin, continuous mass:} either $\ell < \ell_{\mathrm{II}}$ with $x \in (0, x_{\max}]$, or $\ell_{\mathrm{II}} \le \ell < \ell_0$ with $x \in (0, \xtop(\ell)]$;
+  \item[\textup{(II)}] \emph{Unbounded impact parameter:} $\ell \ge \ell_{\mathrm{II}}$ and $\beff(\ell, x) \ge b_0$ (extending to $\beff \to \infty$, $\EIR \equiv 0$);
+  \item[\textup{(III)}] \emph{High spin, moderate impact parameter:} $\ell \ge \ell_0$ and $0 < \beff(\ell, x) \le b_0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Immediate by trichotomy on $\ell < \ell_{\mathrm{II}}$, $\ell_{\mathrm{II}} \le \ell < \ell_0$, or $\ell \ge \ell_0$, combined with totality of $\beff^2 \le b_0^2$ vs.\ $b_0^2 \le \beff^2$; the underlying discrete/order-partition core on abstract rational bounds is formalized in \code{AnalyticCoreSTU.three\_region\_zero\_eir\_covers\_all\_spins} (for $\ell_{\mathrm{II}} = \ell_0$) and \code{three\_region\_zero\_eir\_with\_lII\_covers\_all\_spins}.
+\end{proof}
+
+\subsection{Uniform Associated-Legendre Sonin--P\'olya Envelope}
+\label{sec:sonin-polya}
+
+For the $stu$-symmetric scalar dispersion relation~\cite{Bellazzini25}, near-optimal smearing polynomials $g(u) = (1-u)^2 \sum_{k=1}^{10} a_k u^k$ satisfy $g(1) = g'(1) = 0$ but $g''(1) = 2\sum_k a_k \neq 0$. Consequently, the first Sturm--Liouville integration by parts produces a generically non-vanishing endpoint value $W_1(1, x)$ for $x \in (0, 1)$ (vanishing at the special endpoint $x = 1$ due to the factor $1 - x$), and the second integration by parts generates an $O(\bII^{-1/2})$ boundary term proportional to $P_{2m}'(1 - 2\tau)$. Bounding this term uniformly for \emph{all} even spins $\ell = 2m \ge 2$ and all angles requires an explicit constant in the associated-Legendre envelope for $P_\ell'(z) = C_{\ell-1}^{(3/2)}(z)$ (outside Lorch's $0 < \lambda < 1$ ultraspherical range~\cite{Lorch84}; classic uniform bounds appear in Szeg\H{o}~\cite[§§7.31--7.33]{Szego75}, Loh\"ofer~\cite{Lohoefer98}, and Antonov--Kholshevnikov--Shaidulin~\cite{AKS10}). By Mehler--Heine asymptotics ($\theta = t/L$, $L = \ell + \frac{1}{2}$), $\sin^{3/2}\theta\,|P_\ell'(\cos\theta)|/\sqrt{L} \to \sqrt{t}\,|J_1(t)|$, yielding the sharp asymptotic peak $\max_{t \ge 0}\sqrt{t}\,|J_1(t)| \approx 0.825031$ (at $t_1 \approx 2.1659$), strictly larger than the interior asymptotic amplitude $\sqrt{2/\pi} \approx 0.7979$. Indeed,~\cite{AKS10} already proves the stronger global upper bound $(1-z^2)^{3/4}|P_n'(z)| < 0.825031\sqrt{n + 2/3}$ for all $n \ge 0$ (noting that $a = 2/3$ is globally admissible with $0.825031$, whereas $a = 1/2$ is only the asymptotic infimum). For every $m \ge 1$, $0.825031\sqrt{2m+2/3} < \sqrt{2m+1/2}$ (e.g.\ $1.347 < 1.581$ at $m = 1$), so Eq.~\eqref{eq:sp-uniform} below is strictly weaker globally than~\cite{AKS10} and is included as a self-contained $10$-line elementary proof; the restricted-domain inequality Eq.~\eqref{eq:sp-v1} improves the Region~II safety margin by achieving $\frac{41}{50}\sqrt{2m+1/2}$ on $\bII \ge 20$ (nonempty for $m \ge 7$ since $(4m+1)\sqrt{\tau} \le (4m+1)/\sqrt{2}$, where it improves on~\cite{AKS10}, e.g.\ $3.122 < 3.160$ at $m = 7$, because $t \ge 20/\sqrt{2} \approx 14.14 \gg 2.166$ stays past the first Bessel peak; substituting~\cite{AKS10} directly into our Region~II witness still yields $\delta_{\mathrm{II}} \approx 0.0527 > 0.05$, while Eq.~\eqref{eq:sp-v1} raises it to $0.0573$ with a self-contained proof):
+
+\begin{theorem}[Uniform associated-Legendre Sonin--P\'olya bound]
+\label{thm:sonin-polya}
+For every integer $m \ge 1$ ($\ell = 2m \ge 2$) and every $z = \cos\theta \in [0, 1]$ ($\theta \in [0, \pi/2]$),
+\begin{equation}
+  (1 - z^2)^{3/4}\,\bigl|P_{2m}'(z)\bigr| \;<\; \sqrt{2m + \tfrac{1}{2}}.
+  \label{eq:sp-uniform}
+\end{equation}
+Moreover, whenever $z = 1 - 2\tau$ with $\tau \in (0, \tfrac{1}{2}]$ and $\bII := (4m + 1)\sqrt{\tau} \ge 20$,
+\begin{equation}
+  (1 - z^2)^{3/4}\,\bigl|P_{2m}'(z)\bigr| \;<\; \frac{41}{50}\,\sqrt{2m + \tfrac{1}{2}}.
+  \label{eq:sp-v1}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $L := \ell + \tfrac{1}{2} = 2m + \tfrac{1}{2}$ and $w(\theta) := \sin^{3/2}\theta\, P_{2m}'(\cos\theta)$ on $(0, \pi/2]$. Differentiating the Legendre ODE $((1-z^2)P_\ell'(z))' + \ell(\ell+1)P_\ell(z) = 0$ and converting to $\theta$ yields the Sturm--Liouville normal form
+\begin{equation}
+  w''(\theta) + \Omega(\theta)\,w(\theta) \;=\; 0, \qquad \Omega(\theta) \;:=\; L^2 - \frac{3}{4\sin^2\theta}.
+  \label{eq:sp-ode}
+\end{equation}
+Define the Sonin--P\'olya energy functional $G(\theta) := \Omega(\theta)\,w(\theta)^2 + w'(\theta)^2$. On $(0, \pi/2]$,
+\begin{equation}
+  G'(\theta) \;=\; \Omega'(\theta)\,w(\theta)^2 \;=\; \frac{3\cos\theta}{2\sin^3\theta}\,w(\theta)^2 \;\ge\; 0,
+\end{equation}
+so $G(\theta) \le G(\pi/2)$ for all $\theta \in (0, \pi/2]$. At $\theta = \pi/2$, $P_{2m}'(0) = 0$ implies $w(\pi/2) = 0$, while $w'(\pi/2) = -\frac{d}{dz}P_{2m}'(0) = \ell(\ell+1)P_{2m}(0)$. Combining the all-$m$ Wallis bound $(4m+1)P_{2m}(0)^2 < \frac{4}{3}$ (\code{AnalyticCore4D.wallis\_even\_lt\_four\_thirds\_all}) with the elementary integer inequality $16(2m)^2(2m+1)^2 < (4m+1)^4$ (\code{AnalyticCoreSTU.sonin\_polya\_wallis\_num\_lt\_all}) gives
+\begin{equation}
+  G(\theta) \;\le\; G(\pi/2) \;=\; \ell^2(\ell+1)^2 P_{2m}(0)^2 \;<\; \frac{4}{3}\cdot\frac{\ell^2(\ell+1)^2}{2L} \;<\; \frac{2}{3}\,L^3.
+  \label{eq:sp-energy}
+\end{equation}
+Split $(0, \pi/2]$ at $\sin\theta_* = \frac{3}{2L}$:
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item For $\sin\theta \le \frac{3}{2L}$: using $|P_\ell'(z)| \le \frac{1}{2}\ell(\ell+1) < \frac{1}{2}L^2$, we obtain $w(\theta)^2 < \left(\frac{3}{2L}\right)^3 \cdot \frac{1}{4}L^4 = \frac{27}{32} L < L$ (\code{sonin\_polya\_small\_angle\_const\_lt\_one}).
+  \item For $\sin\theta \ge \frac{3}{2L}$: $\Omega(\theta) \ge \left(1 - \frac{3/4}{9/4}\right)L^2 = \frac{2}{3}L^2$ (\code{sonin\_polya\_turning\_floor\_exact}), so dividing Eq.~\eqref{eq:sp-energy} by $\Omega(\theta)$ cancels $\frac{2}{3}$ identically and yields $w(\theta)^2 \le G(\theta)/\Omega(\theta) < L$, proving Eq.~\eqref{eq:sp-uniform}.
+  \item Finally, when $z = 1 - 2\tau$ with $\tau \in (0, \tfrac{1}{2}]$ and $\bII = 2L\sqrt{\tau} \ge 20$, we have $L\sin\theta = 2L\sqrt{\tau(1-\tau)} = \bII\sqrt{1-\tau} \ge 20/\sqrt{2}$, hence $\Omega(\theta) \ge \left(1 - \frac{3}{800}\right)L^2 = \frac{797}{800}L^2$. Dividing Eq.~\eqref{eq:sp-energy} by $\frac{797}{800}L^2$ gives $w(\theta)^2 < \frac{1600}{2391}L < \left(\frac{41}{50}\right)^2 L$ (\code{sonin\_polya\_v1\_const\_lt\_sq}), proving Eq.~\eqref{eq:sp-v1}. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Denominator-Free High-Spin Compactification for the \texorpdfstring{$stu$}{stu}-Symmetric Kernel}
+\label{sec:vsub}
+
+In the $stu$-symmetric scalar dispersion relation of~\cite[App.~A.2]{Bellazzini25}, rescaling $q = u M/\sqrt{3}$ ($u \in [0, 1]$) and $x = M^2/s \in (0, 1]$ maps the $n=0$ partial-wave kernel to
+\begin{equation}
+  P_{\ell, 0}^{\psi_\phi}(x) \;=\; \int_0^1 (2 + x u^2)\, g(u)\, P_{2m}\!\left(\sqrt{\frac{1 - x u^2}{1 + x u^2/3}}\right) du, \qquad \ell = 2m \in 2\N.
+  \label{eq:stu-kernel}
+\end{equation}
+A direct Maclaurin expansion of $P_{2m}(\sqrt{(1-xu^2)/(1+xu^2/3)})$ in $x u^2$ suffers $e^{b_0}$ amplification in the denominator/weight truncation remainder from $(1 + x u^2/3)^{-1}$. Instead, define $y := x/3 \in (0, \frac{1}{3}]$ and $\tilde{y} := y/(1+y) = x/(3+x) \in (0, \frac{1}{4}]$, and perform the exact monotone diffeomorphism $v : [0, 1] \to [0, 1]$,
+\begin{equation}
+  v \;=\; u\sqrt{\frac{1 + y}{1 + y u^2}}
+  \quad\Longleftrightarrow\quad
+  u \;=\; v\sqrt{\frac{1 - \tilde{y}}{1 - \tilde{y} v^2}},
+  \qquad
+  \frac{du}{dv} \;=\; \frac{\sqrt{1 - \tilde{y}}}{(1 - \tilde{y} v^2)^{3/2}}.
+  \label{eq:vsub}
+\end{equation}
+Under Eq.~\eqref{eq:vsub}, the argument of the Legendre polynomial simplifies to a zero-denominator square root:
+\begin{equation}
+  \frac{1 - x u^2}{1 + x u^2/3} \;=\; 1 - \frac{4 y u^2}{1 + y u^2} \;=\; 1 - 4\tilde{y} v^2,
+  \qquad
+  P_{\ell, 0}^{\psi_\phi}(x) \;=\; \int_0^1 \widetilde{W}(v, \tilde{y})\, P_{2m}\!\bigl(\sqrt{1 - 4\tilde{y} v^2}\bigr)\, dv,
+  \label{eq:stu-vsub}
+\end{equation}
+where $\widetilde{W}(v, \tilde{y}) := \sum_{n \ge 1} g_n v^n (2 + \tilde{y} v^2)(1-\tilde{y})^{(n+1)/2}(1-\tilde{y}v^2)^{-(n+5)/2}$ (using $2 + x u^2 = (2 + \tilde{y}v^2)/(1 - \tilde{y}v^2)$).
+
+\begin{proposition}[Exact denominator-free Region~III representation and Region~II/III overlap]
+\label{prop:vsub}
+Let $\sigma := (4m + 1)^{-2}$ and $\tilde{X} := (4m + 1)^2 \tilde{y}$, so $\tilde{y} = \tilde{X}\sigma$. Then:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \emph{Overlap with Region~II:} Defining $\tau \in [0, \frac{1}{2}]$ by $1 - 2\tau = \sqrt{(1-x)/(1+x/3)}$ (equivalently $x = 3\tau(1-\tau)/(1-\tau+\tau^2)$), we have $\tau - x/3 = \tau^3/(1-\tau+\tau^2) \ge 0$ (\code{AnalyticCoreSTU.stu\_tau\_ge\_x\_div3\_num\_int}). Consequently, $\tilde{y} \le x/3 \le \tau$ and $\tilde{X} \le \beff^2 \le \bII^2 := (4m+1)^2\tau$, so Region~II ($\bII \ge b_0$) and Region~III ($\tilde{X} \le b_0^2$) overlap with zero gap.
+  \item \emph{Zero-denominator hypergeometric expansion:} By the quadratic Pochhammer identity $8(j-m)(2m+2j+1) = (4j+1)^2 - (4m+1)^2$ (\code{stu\_hypergeom\_quadratic\_step\_exact}),
+  \begin{equation}
+    P_{2m}\!\bigl(\sqrt{1 - 4\tilde{X} \sigma v^2}\bigr) \;=\; \sum_{k=0}^{m} \frac{(-1)^k}{4^k (k!)^2}\, q_k(\sigma)\, \tilde{X}^k v^{2k},
+    \qquad
+    q_k(\sigma) \;:=\; \prod_{j=0}^{k-1}\bigl(1 - (4j+1)^2 \sigma\bigr).
+    \label{eq:stu-series}
+  \end{equation}
+  At physical $\sigma = (4m + 1)^{-2}$ (where $0 \le q_k(\sigma) \le 1$ for $0 \le k \le m$ and $q_k(\sigma) = 0$ for $k > m$), for any integer $K_{\mathrm{tr}}$ satisfying $\tilde{X}_{\max} < 4(K_{\mathrm{tr}} + 1)^2$, the alternating Leibniz tail is bounded in absolute value by the $k = K_{\mathrm{tr}}$ term.
+  \item \emph{Elementary binomial tail for $\widetilde{W}(v, \tilde{y})$:} Write the $R$-term binomial expansions
+  \begin{equation}
+    (1-\tilde{y})^{(n+1)/2} = \sum_{p=0}^{R-1} a_{n,p}\tilde{y}^p + R_{a,n}(\tilde{y}),
+    \qquad
+    (1-\tilde{y}v^2)^{-(n+5)/2} = \sum_{q=0}^{R-1} b_{n,q}(\tilde{y}v^2)^q + R_{b,n}(\tilde{y}v^2).
+  \end{equation}
+  Fix $R \ge \lfloor(\deg g + 3)/2\rfloor + 1$ and define $T_{a,n,\mathrm{ub}} := \sum_{p=0}^{R-1} |a_{n,p}|\tilde{y}_{\max}^p$ and $T_{b,n,\mathrm{ub}} := \sum_{q=0}^{R-1} b_{n,q}\tilde{y}_{\max}^q$. For odd $n$, $(n+1)/2 \in \N_{<R}$ so the first series terminates identically ($a_{n,p} = 0$ for $p \ge R$ and $R_{a,n} \equiv 0$, $R_{a,n,\mathrm{ub}} := 0$); for even $n$, $a_{n,p}$ has constant sign for $p \ge R$ with $|a_{n,p+1}/a_{n,p}| = (p - (n+1)/2)/(p+1) < 1$, giving $|R_{a,n}(\tilde{y})| \le R_{a,n,\mathrm{ub}} := |a_{n,R}|\tilde{y}_{\max}^R/(1-\tilde{y}_{\max})$. Meanwhile, $b_{n,q} > 0$ with $b_{n,q+1}/b_{n,q} \le \rho_{b,n} := \frac{(n+5)/2 + R}{R+1}$ for all $q \ge R$, so whenever $\rho_{b,n}\tilde{y}_{\max} < 1$, $0 \le R_{b,n}(\tilde{y}v^2) \le R_{b,n,\mathrm{ub}} := b_{n,R}\tilde{y}_{\max}^R/(1 - \rho_{b,n}\tilde{y}_{\max})$. Summing the three contributions over $n \ge 1$ with weight $|g_n|$—namely, (i)~the degree-$\ge R$ cross-terms $\sum_{p,q<R,\, p+q\ge R} |a_{n,p}|b_{n,q}\tilde{y}_{\max}^{p+q}\bigl(\frac{2}{n+2q+1}+\frac{\tilde{y}_{\max}}{n+2q+3}\bigr)$, (ii)~the $+\tilde{y}v^2$ degree-$R$ spill $\sum_{p+q=R-1}|a_{n,p}|b_{n,q}\tilde{y}_{\max}^R/(n+2q+3)$, and (iii)~the remainder-product terms $(R_{a,n,\mathrm{ub}} T_{b,n,\mathrm{ub}} + T_{a,n,\mathrm{ub}} R_{b,n,\mathrm{ub}} + R_{a,n,\mathrm{ub}} R_{b,n,\mathrm{ub}})\bigl(\frac{2}{n+1}+\frac{\tilde{y}_{\max}}{n+3}\bigr)$—yields an explicit rational $\varepsilon_W$ such that
+  \begin{equation}
+    \max_{\tilde{y}\in[0,\tilde{y}_{\max}]}\int_0^1 \Bigl|\widetilde{W}(v,\tilde{y}) - \sum_{r=0}^{R-1} c_r(v)\tilde{y}^r\Bigr|\,dv \;\le\; \varepsilon_W.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows immediately from $\tau(1-\tau+\tau^2) - \tau(1-\tau) = \tau^3 \ge 0$ and $1+y \ge 1$. Part~(2) applies the quadratic transformation $P_{2m}(\sqrt{1-w}) = {}_2F_1(-m, m+\frac{1}{2}; 1; w)$ with $w = 4\tilde{X}\sigma v^2$ and notes that $(-m)_k (m+\frac{1}{2})_k = (-1)^k ((4m+1)^2/16)^k q_k(\sigma)$, with $q_k((4m+1)^{-2})$ monotonically decreasing in $k$ to $0$ at $k = m+1$. Part~(3) follows from the terminating odd-$n$ case, strict monotonicity of the binomial coefficient ratios for even $n$ ($p \ge R > (n+1)/2$) and for $b_{n,q}$ ($q \ge R$), exact triangle-inequality summation over the $p+q \ge R$ cross-terms, the $p+q = R-1$ spill from $+\tilde{y}v^2$, and the three remainder products (implemented verbatim in \code{verify.py}), combined with $|P_{2m}| \le 1$. Note that while the alternating Bessel-like series Eq.~\eqref{eq:stu-series} still exhibits large intermediate-term cancellation at $\tilde{X} \gg 1$ (governed by $I_0(\sqrt{\tilde{X}})$ and handled cleanly in exact integer/rational arithmetic), the $v$-substitution removes denominator poles from the Legendre argument and isolates $\tilde{y}$-truncation error into the elementary binomial remainder $\varepsilon_W$.
+\end{proof}
+
+% ==============================================================================
+\section{Zero-\texorpdfstring{$\EIR$}{E\_IR} One-Loop 4D \texorpdfstring{$stu$}{stu}-Symmetric Scalar Positivity}
+\label{sec:stu}
+
+\subsection{Exact All-Spin Certificate Closing \texorpdfstring{$C_\phi < 65.7$}{C\_phi < 65.7}}
+\label{sec:stu-cert}
+
+In Bellazzini et al.~\cite[Sec.~7 \& App.~A.2]{Bellazzini25}, the $stu$-symmetric stripped scalar dispersion relation for $\psi_\phi(q) = \frac{\sqrt{3}}{M}\, g(\sqrt{3}q/M)$ on $q \in [0, M/\sqrt{3}]$ with $\int_0^1 g(u)\,du = 1$, $g(u) = (1-u)^2 \sum_{k=1}^{10} a_k u^k$, and exact tree-level $\hat{c}_{3,1}$ elimination $\int_0^1 u^2 g(u)\,du = 0$ takes the parameterized normalized IR-minus-UV form (under Physical Hypotheses~\textup{(H1)}--\textup{(H4)} in the perturbative scaling-limit regime $G_{\Ecal} \ll 1$)
+\begin{equation}
+  \hat{c}_{2,0} M^4 + 3 a_1\!\left[8\pi G_{\Ecal} - \kappa_{\mathrm{1\text{-}loop}}\,(8\pi G_{\Ecal})^2\right] + O(G_{\Ecal}\hat{c}_{n,k} M^{2n}) + O(G_{\Ecal}^3) + O(G M^2)
+  \;=\; \sum_{\ell \in 2\N} \int_{M^2}^{\infty} d\mu_\ell(s)\, P_{\ell,0}^{\psi_\phi}\!\left(\frac{M^2}{s}\right),
+  \label{eq:stu-disp-id}
+\end{equation}
+with $d\mu_\ell(s) \ge 0$ and purely rational gravitational coefficient $C_\phi = 3 a_1$ (all factors of $\sqrt{3}$ cancel identically). In~\cite[Sec.~1 \& Eq.~(7.5)]{Bellazzini25}, an unoptimized numerical functional gave $C_\phi = 65.7$ with $\kappa_{\mathrm{1\text{-}loop}} = \frac{1}{2\pi^2}$; as our leading-region asymptotic and $80$-digit audit in Section~\ref{sec:bellazzini-audit} indicates, retaining the nonuniform small-$q$ dilogarithmic box terms in~\cite[Eq.~(C.3)]{Bellazzini25} yields $\kappa_{\mathrm{1\text{-}loop}} = \frac{1}{4\pi^2}$, matching~\cite[Eq.~(5.15)]{ChangPM25} and~\cite[Eq.~(F.3)]{FRS26} at leading-log order. Crucially, our unconditional kernel-positivity theorem below depends solely on the partial-wave kernel Eq.~\eqref{eq:stu-kernel} and is completely independent of $\kappa_{\mathrm{1\text{-}loop}}$.
+
+To discover low-degree rational witnesses suitable for all-spin certification, we formulate a linear program over the polynomial basis coefficients $a_k$ minimizing $a_1$ (equivalently $C_\phi = 3 a_1$ or $\zeta = a_1/2$) subject to the exact normalization $I_0 = 1$ (and $I_2 = 0$ where imposed) together with a $\beff^{-3}$-weighted positivity floor across an adaptive $(\ell, x)$ grid and a lower bound on the Region~II intercept $w_0$. Violated spin/mass loci found by dense post-solve scanning are added iteratively as cutting planes; the floating-point candidate is then snapped to compact rationals and projected exactly onto the linear moment constraints (solving the rational $2\times 2$ system in Appendix~\ref{app:witnesses}), and any failed Region~I/II/III certification margin triggers a tightened safety margin until the exact three-region certificate closes:
+
+\begin{theorem}[Unconditional zero-$\EIR$ all-spin $stu$-symmetric kernel positivity]
+\label{thm:stu-scalar}
+Let $g_{\mathrm{stu}}(u) = (1-u)^2 \sum_{k=1}^{10} a_k u^k$ be the exact rational polynomial tabulated in Appendix~\ref{app:witnesses} (\code{cert\_stripped\_scalar\_stu.json}). Then:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item $g_{\mathrm{stu}}(0) = g_{\mathrm{stu}}(1) = g_{\mathrm{stu}}'(1) = 0$, $\int_0^1 g_{\mathrm{stu}}(u)\,du = 1$, $\int_0^1 u^2 g_{\mathrm{stu}}(u)\,du = 0$, and $3 a_1 = \frac{10{,}651{,}644}{163{,}001} \approx 65.34710830 < 65.7$.
+  \item The $stu$-symmetric partial wave Eq.~\eqref{eq:stu-kernel} satisfies $P_{\ell,0}^{\psi_\phi}(x) \ge 0$ for \emph{every} even spin $\ell = 2m \in 2\N$ and \emph{every} continuous $x = M^2/s \in (0, 1]$ (with strictly positive Region~II floor):
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item \emph{Region~I ($\ell = 0, 2, \dots, 578$, $290$ spins):} For each $m < 290$, $\Phi_m(t) = P_{2m}(\sqrt{(1-t)/(1+t/3)}) = Q_m(t)/(1+t/3)^m$ is enclosed on $[0, \xtop(\ell)]$ by a rational Chebyshev polynomial $\widetilde{\Phi}_m(t)$ with exact 1D Bernstein residual $\max_m \varepsilon_m = \frac{1}{22{,}642{,}560{,}606} \approx 4.4165\times 10^{-11}$ (attained at $\ell = 24$, verified in \code{verify.py}), and the resulting lower polynomial $P_{\ell,\mathrm{lo}}(x)$ passes exact 1D scaled Bernstein nonnegativity across $4{,}681$ contiguous subintervals (verified in both \code{verify.py} and Lean~4 with kernel-decided spin coverage).
+    \item \emph{Region~II ($\ell \ge \ell_{\mathrm{II}} = 64$, $\bII \ge b_0 = 109$):} Outward-rounded fixed-point rational interval arithmetic ($n_\tau = 64$, $n_v = 256$; Appendix~\ref{app:reg2-iv}) combined with Theorem~\ref{thm:sonin-polya} and $\alpha^3 \bII^3 = \beff^3$ certifies $w_0 = W_1(0, x) \approx 44.000$, $C_{1/2} \approx 6.4911$, $C_{3/2} \approx 365.263$, and $\delta_{\mathrm{II}} = 1 - C_{1/2}/\sqrt{b_0} - C_{3/2}/b_0^{3/2} \approx 0.0573 \ge \frac{1}{20}$, yielding $P_{\ell,0}^{\psi_\phi}(x) \ge c_{\mathrm{II}}/\beff^3 \ge c_{\mathrm{II}}/\bII^3$ with $c_{\mathrm{II}} = w_0 \delta_{\mathrm{II}} \approx 2.520 > 0$ for all $\bII \ge 109$.
+    \item \emph{Region~III ($\ell \ge \ell_0 = 580$, $0 \le \tilde{X} \le 109^2 = 11{,}881$, $0 \le \sigma \le 1/1161^2$):} Using Proposition~\ref{prop:vsub} across four contiguous strips $[0, 900]$, $[900, 3600]$, $[3600, 6400]$, $[6400, 11881]$ ($K_{\mathrm{tr}} = 46, 86, 113, 152$; $R = 10$; $\varepsilon_W \le 1.42\times 10^{-14}$; $\varepsilon_{\mathrm{Leib}} \le 7.13\times 10^{-10}$), $18$ exact 2D scaled Bernstein boxes ($\max d_{y,\mathrm{comp}} = 6$) certify nonnegativity of the truncated lower polynomial throughout the auxiliary rectangle $[0, 109^2] \times [0, 1/1161^2]$, which bounds the physical kernel on the discrete physical spin locus $\sigma = (4m+1)^{-2}$ via the alternating-series estimate of Proposition~\ref{prop:vsub}(2).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Parameterized conditional zero-$\EIR$ 1-loop 4D $stu$-symmetric scalar sum-rule transfer]
+\label{cor:stu-scalar-phys}
+Under Physical Hypotheses~\textup{(H1)}--\textup{(H4)}—in particular the normalized dispersion identity Eq.~\eqref{eq:stu-disp-id} in the perturbative scaling-limit regime $G_{\Ecal} \ll 1$—Theorem~\ref{thm:stu-scalar} implies the parameterized inequality
+\begin{equation}
+  \hat{c}_{2,0} M^4 \;\ge\; -\frac{10{,}651{,}644}{163{,}001}\!\left[8\pi G_{\Ecal} - \kappa_{\mathrm{1\text{-}loop}}(8\pi G_{\Ecal})^2\right] + O(G_{\Ecal}\hat{c}_{n,k} M^{2n}) + O(G_{\Ecal}^3) + O(G M^2)
+  \label{eq:cor-stu-phys}
+\end{equation}
+(suppressing pure-Wilson loop terms $O(\hat{c}_{n,k}^2 M^{4n})$), with exact tree-level $\hat{c}_{3,1}$ elimination and $\kappa_{\mathrm{1\text{-}loop}} = \frac{1}{4\pi^2}$ from the full Eq.~(C.3) small-$q$ leading-region diagnosis of Section~\ref{sec:bellazzini-audit} (versus $\frac{1}{2\pi^2}$ printed in~\cite[Eq.~(7.5)]{Bellazzini25}). Three distinct physical pieces must be separated cleanly: (i)~\emph{exact tree-level polynomial moment elimination} ($\int_0^1 u^2 g_{\mathrm{stu}}(u)\,du = 0$ cancels tree-level $\hat{c}_{3,1}$, but does \emph{not} eliminate the mixed soft-log loop $G\hat{c}_{3,1}$, whose universal soft factor multiplies $\hat{c}_{3,1} q^2 w$ and yields a nonzero smeared coefficient $\approx -0.01728$ for $g_{\mathrm{stu}}$ in \code{scripts/audit\_bellazzini\_c3.py}); (ii)~the \emph{pure-GR one-loop term} $\kappa_{\mathrm{1\text{-}loop}}(8\pi G_{\Ecal})^2$; and (iii)~\emph{mixed gravity--Wilson $O(G_{\Ecal}\hat{c}_{n,k} M^{2n})$ and pure-Wilson loops}. The mixed remainder $O(G_{\Ecal}\hat{c}_{n,k} M^{2n})$ is displayed explicitly rather than absorbed into $O(G_{\Ecal}^3)$, because the weak-Wilson hierarchy $\hat{c}_{n,k} M^{2n} \ll G_{\Ecal}$ of~\cite[Sec.~7]{Bellazzini25} only implies $G_{\Ecal}\hat{c}_{n,k} M^{2n} = o(G_{\Ecal}^2)$, not $O(G_{\Ecal}^3)$. Under that strict hierarchy, the leading inequality $\hat{c}_{2,0} M^4 \ge -8\pi C_\phi G_{\Ecal} + \cdots$ is asymptotically automatic as $G_{\Ecal} \to 0$; by contrast, at the saturation boundary $\hat{c}_{2,0} M^4 = O(G_{\Ecal})$, the \emph{leading} $O(G_{\Ecal})$ inequality $\hat{c}_{2,0} M^4 \ge -C_\phi(8\pi G_{\Ecal}) + O(G_{\Ecal}^2)$ is genuinely nontrivial (mixed loops enter at subleading $O(G_{\Ecal}^2)$), whereas a complete $O(G_{\Ecal}^2)$ bound at saturation requires retaining the mixed Wilson--graviton one-loop arc $\mathcal{C}_0(q)$ of~\cite[App.~C.2]{Bellazzini25} alongside $\kappa_{\mathrm{1\text{-}loop}}$. Independently auditing~\cite[Eq.~(C.4)]{Bellazzini25} in \code{scripts/audit\_bellazzini\_c3.py}—integrating $-\frac{G\hat{c}_{2,0}}{2\pi}\sum_{r=s,t,u}(r^3 - stu)\log^2(-r/\hat{\Ecal}^2)$ directly around the physical cutoff $|w| = M^6/(M^2+q^2)$ with the same positive contour orientation that extracts $+\hat{c}_{2,0}$ at tree level—yields the $\log(\hat{\Ecal}^2/M^2)$ bracket $+4 + 2(q^2/M^2)\log(1 + M^2/q^2)$ (smearing to $+4.110515\ldots$ against $g_{\mathrm{stu}}$), which matches the verified magnitude $4.1105$ of printed~\cite[Eq.~(C.11)]{Bellazzini25} ($-4 - 2(q^2/M^2)\log(1+M^2/q^2)$, smearing to $-4.110515\ldots$) but carries the opposite sign, while printed Eq.~(C.11) also omits an overall factor of $M^2$ ($[G\hat{c}_{2,0}] = M^{-6}$ vs.\ $[\mathcal{C}_0] = M^{-4}$).
+\end{corollary}
+
+Figure~\ref{fig:stu}(a) displays the certified partial-wave profiles across representative spins alongside the eikonal limit and the Region~II asymptotic floor $c_{\mathrm{II}} \approx 2.52$ for $\beff \ge 109$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_stu_scalar_positivity.pdf}
+\caption{Zero-$\EIR$ one-loop $4$D $stu$-symmetric scalar positivity. \textbf{(a)}~Rescaled partial waves $(1+\beff^3)P_{\ell,0}^{\psi_\phi}(s)$ for our certified exact-rational functional ($C_\phi = 10{,}651{,}644/163{,}001 \approx 65.347$) across spins $\ell \in \{2, 10, 52, 120, 400\}$, the eikonal limit $s \to \infty$, and the certified Region~II asymptotic floor $c_{\mathrm{II}} \approx 2.52$ for $\beff \ge b_0 = 109$ ($\EIR \equiv 0$). \textbf{(b)}~Dot plot comparing our exact all-spin certificate against Bellazzini et al.~\cite{Bellazzini25} ($65.7$, unoptimized), Chang--Parra-Martinez~\cite{ChangPM25} rescaled by $\hat{c}_{2,0} = 2g_2$ ($2\times 32.4 = 64.8$, finite-grid), and the proved exact Manov/Rudin/Kolountzakis--R\'ev\'esz eikonal floor $C_\phi \ge 64$ (Proposition~\ref{prop:manov-floor}), placing our certified bound within $2.105\%$ of the sharp eikonal floor.}
+\label{fig:stu}
+\end{figure}
+
+\subsection{Independent Audit of \texorpdfstring{\cite[Eq.~(C.3)]{Bellazzini25}}{Bellazzini et al. Eq. (C.3)} and the One-Loop Factor of 2}
+\label{sec:bellazzini-audit}
+
+In~\cite[Sec.~7, Eq.~(7.4)]{Bellazzini25}, the one-loop gravitational contribution to the $n = 0$ $stu$-symmetric arc is evaluated by retaining only the first line of the full $O(G^2)$ stripped amplitude~\cite[App.~C.1, Eq.~(C.3)]{Bellazzini25}, obtaining $\delta\Acal_0^{(0)}(q) = \frac{16 G^2 M^2}{q^2}\log(\Ecal^2/M^2)$, whose smearing produces $\kappa_{\mathrm{1\text{-}loop}} = \frac{1}{2\pi^2}$ in~\cite[Eq.~(7.5)]{Bellazzini25}. By contrast, both Chang--Parra-Martinez~\cite[Eq.~(5.15)]{ChangPM25} (under the leading-log identification $G M^2/(D-4) \to G_{\Ecal}$) and Fernandez--Ruhdorfer--Serra~\cite[App.~F, Eqs.~(F.3), (F.8)--(F.9)]{FRS26} (where $1 - 4\lambda_{\mathrm{det}} = 1 - 2 G_{\Ecal}/\pi = 1 - \frac{8\pi G_{\Ecal}}{4\pi^2}$) obtain a quadratic coefficient smaller by a factor of $2$, namely $\kappa_{\mathrm{1\text{-}loop}} = \frac{1}{4\pi^2}$.
+
+\begin{remark}[Leading-region diagnosis of the small-$q$ factor-of-2 discrepancy in~\cite{Bellazzini25}]
+\label{rem:bellazzini-c3}
+Setting $M = 1$ and $L := \log(1/\Ecal) \gg 1$, consider the logarithmically dominant smearing region $q = e^{-aL}$ ($0 < a < 1$), where $s + t + u = 0$, $2stu/(s^2+t^2+u^2) = q^2$, and for fixed $|s| = 1$ in the upper half-plane ($\operatorname{Im} s > 0$) we have $t = -q^2 + O(q^4/s)$ and $u = -s - t$. Expanding the first three lines of~\cite[Eq.~(C.3)]{Bellazzini25} as $q \to 0$ with $\log(-s/\hat{\Ecal}^2) = \log(s/\hat{\Ecal}^2) - i\pi$:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item \emph{Line~1 of~\cite[Eq.~(C.3)]{Bellazzini25}:} Since $(s^2+t^2+u^2)^2/(stu) = 4s^2/q^2 + O(1)$,
+  \begin{equation}
+    \Mcal_{\mathrm{Line\,1}} \;=\; \frac{8i\pi G^2 s^3}{q^2}\log\!\left(\frac{s}{\hat{\Ecal}^2}\right) + \frac{4\pi^2 G^2 s^3}{q^2} + O(G^2 s^2 \log^2).
+  \end{equation}
+  \item \emph{Dilogarithmic box terms (Lines~2--3 of~\cite[Eq.~(C.3)]{Bellazzini25}):} Setting $X := \log(s/q^2)$ and applying Euler's dilogarithm inversion $\operatorname{Li}_2(-u/t) = -\frac{1}{2}X^2 - \frac{\pi^2}{6} + O\bigl((q^2/s)\log(s/q^2)\bigr)$ (Line~2, prefactor $+8G^2 s^3/q^2$) and $\operatorname{Li}_2(-s/t) = -\frac{1}{2}(X - i\pi)^2 - \frac{\pi^2}{6} + O\bigl((q^2/s)\log(s/q^2)\bigr)$ (Line~3, prefactor $-8G^2 s^3/q^2$), together with $-\log(-t/s)\log(s/t) = -\log(-u/t)\log(t/u) = X^2 - i\pi X + O\bigl((q^2/s)\log(s/q^2)\bigr)$, yields exact cancellation of the $X^2$ terms and leaves
+  \begin{equation}
+    \Mcal_{\mathrm{Box}} \;=\; -\frac{8i\pi G^2 s^3}{q^2}\log\!\left(\frac{s}{q^2}\right) - \frac{4\pi^2 G^2 s^3}{q^2} + O(G^2 s^2 \log^2).
+  \end{equation}
+  \item \emph{Full small-$q$ sum and $stu$ contour integral:} Adding $\Mcal_{\mathrm{Line\,1}} + \Mcal_{\mathrm{Box}}$ cancels \emph{both} the $\log s$ dependence and the $4\pi^2 G^2 s^3/q^2$ real part identically, leaving the universal eikonal-phase pole structure (matching~\cite[Eq.~(F.3)]{FRS26}):
+  \begin{equation}
+    \Mcal_{\mathrm{full}} \;=\; \frac{8i\pi G^2 s^3}{q^2}\log\!\left(\frac{q^2}{\hat{\Ecal}^2}\right) + O(G^2 s^2 \log^2)
+    \;=\; \frac{16i\pi G^2 s^3}{q^2}(1 - a)L + O(G^2 s^2 \log^2).
+    \label{eq:c3-full-smallq}
+  \end{equation}
+  On the small-$t$ branch of the exact kinematic cubic $t^3 - w t - q^2 w = 0$ (with $s = (-t + \sqrt{4w - 3t^2})/2$ and $s^3/w = s + q^2 = w^{1/2} + O(q^2) = e^{i\phi/2} + O(q^2)$ around $|w| = M^4 = 1$, where $\int_0^{2\pi}\frac{d\phi}{2\pi} e^{i\phi/2} = \frac{2i}{\pi}$), integrating around $|w| = M^4$ yields
+  \begin{equation}
+    \delta\Acal_0^{(0)}(q) \;=\; \frac{1}{2\pi i}\oint_{|w|=M^4} \frac{dw}{w^2}\,\Mcal_{\Ecal}^{\mathrm{1\text{-}loop\,GR}}(w, q)
+    \;=\; \frac{16 G^2 M^2}{q^2}\log\!\left(\frac{\hat{\Ecal}^2}{q^2}\right) + O\!\left(\frac{G^2 M^2}{q^2}\right),
+    \label{eq:c3-arc-corrected}
+  \end{equation}
+  rather than $\frac{16 G^2 M^2}{q^2}\log(\Ecal^2/M^2)$ in~\cite[Eq.~(7.4)]{Bellazzini25}. While the box difference $\propto \log(M^2/q^2)$ is $O(G^2 M^2)$ at fixed $q \sim M$, it is $O(G^2 M^2 L/q^2)$ in the nonuniform smearing region $q = e^{-aL}M$: integrating over $q \in [\Ecal, M/\sqrt{3}]$ gives $\int_{\Ecal}^M \frac{dq}{q}\log(q^2/\Ecal^2) = L^2$ rather than $\int_{\Ecal}^M \frac{dq}{q}\log(M^2/\Ecal^2) = 2L^2$ (shifting the upper limit to $M/\sqrt{3}$ affects only the subleading $O(L)$ term). Consequently, in this leading small-$q$ region the full Eq.~(C.3) one-loop amplitude supplies $\kappa_{\mathrm{1\text{-}loop}} = \frac{1}{4\pi^2}$, matching the leading-log quadratic coefficient of both~\cite[Eq.~(5.15)]{ChangPM25} and~\cite[Eqs.~(F.3), (F.8)--(F.9)]{FRS26}.
+\end{enumerate}
+As independent numerical corroboration (reproducible via the bundled optional script \code{scripts/audit\_bellazzini\_c3.py}), we evaluated all five lines of~\cite[Eq.~(C.3)]{Bellazzini25} verbatim at $80$-digit precision (\code{mpmath}, $L = 60$, $M = 1$, $\hat{\Ecal} = e^{-L}$, $\hat{\mu}_{\mathrm{UV}} = 1$) both pointwise at $s = e^{0.7i}$ (normalized by $16i\pi G^2 s^3 L/q^2$) and around the full $|w| = 1$ contour via adaptive tanh--sinh quadrature (normalized by Eq.~(7.4)'s $-32 G^2 L/q^2$):
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$a$ ($q = e^{-aL}$) & Pointwise Line~1 & Pointwise Box & Pointwise Full & Contour $|w|=1$ Full & $|{\rm Full} - (1-a)|$ \\
+\midrule
+$0.25$ & $1.000000 - 0.007257i$ & $-0.250000 + 0.007257i$ & $0.750000$ & $0.7500000000007$ & $7.00\times 10^{-13}$ \\
+$0.50$ & $1.000000 - 0.007257i$ & $-0.500000 + 0.007257i$ & $0.500000$ & $0.5000000000000$ & $3.81\times 10^{-27}$ \\
+$0.75$ & $1.000000 - 0.007257i$ & $-0.750000 + 0.007257i$ & $0.250000$ & $0.2500000000000$ & $1.91\times 10^{-38}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Note that on the contour, Line~1 alone gives $1 - \frac{1}{2L} = 0.991667$ (from the $\log s$ phase shift), whereas adding the box terms cancels the $1/(2L)$ shift identically and matches $1 - a$ to $O(q^2) = O(e^{-2aL})$. To test the full two-dimensional smearing integral beyond fixed-$q$ asymptotics, \code{scripts/audit\_bellazzini\_c3.py} also integrates all five lines of~\cite[Eq.~(C.3)]{Bellazzini25} over both the contour angle on the physical $q$-dependent cutoff $|w| = M^6/(M^2+q^2)$ and $q \in [\hat{\Ecal}, M/\sqrt{3}]$ against our certified $g_{\mathrm{stu}}$: the normalized ratio $R(L) := \delta A_{\mathrm{GR}}/(-16 G^2 C_\phi L^2)$ evaluates to $0.63860, 0.80818, 0.90131, 0.94996$ at $L = 10, 20, 40, 80$ respectively (two-panel coarse vs.\ refined Gauss--Legendre agreement $< 5\times 10^{-11}$), approaching $1$ (not $2$) with $O(1/L)$ subleading scaling. We emphasize that this constitutes a leading-region asymptotic diagnosis corroborated at $80$-digit precision and by the 2D physical-cutoff smeared-arc check, rather than a complete uniform analytical error-bound proof across the entire $q$-integral (which remains an open analytical step for a formal erratum with the original authors).
+\end{remark}
+
+\subsection{Exact Analytical Eikonal Floors (Siegel--Tur\'an and Manov--Rudin) and Normalization Reconciliation}
+\label{sec:bessel-barrier}
+
+Two structural results establish how close our certified all-spin constants lie to the absolute theoretical limits of single-functional smearing:
+
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \emph{Normalization reconciliation with Chang--Parra-Martinez~\cite{ChangPM25}:} Comparing the low-energy dispersive sum rule in~\cite[Sec.~5.1 \& App.~C]{ChangPM25}—written with $t = -p^2$ as $\int_0^{M/\sqrt{3}} dp\, f(p)(8\pi G/p^2 + 2g_2 + g_3 p^2)$ in~\cite[App.~C]{ChangPM25}—against~\cite[Sec.~7]{Bellazzini25} shows $\hat{c}_{2,0} = 2 g_2$ identically for the leading coefficient. Thus the uncertified $20$-parameter finite-grid dimensional-regularization bound $g_2 \ge -32.4[\cdots]$ of~\cite{ChangPM25} corresponds to $2 \times 32.4 = 64.8$ on the $\hat{c}_{2,0}$ scale of~\cite{Bellazzini25}, sitting $0.84\%$ below our exact all-spin certificate $65.347$ (reflecting differences in functional space, null-constraint structure, and continuous all-spin certification margins). As diagnosed in Remark~\ref{rem:bellazzini-c3}, the leading-log quadratic coefficients of~\cite{ChangPM25} and~\cite{Bellazzini25} match ($\kappa_{\mathrm{1\text{-}loop}} = 1/(4\pi^2)$ under the identification $G M^2/(D-4) \to G_{\Ecal}$) once the small-$q$ box terms of~\cite[Eq.~(C.3)]{Bellazzini25} are retained. Physically, this perturbative $G_{\Ecal} \ll 1$ detector-scaling-limit bound contrasts with Chang--Parra-Martinez's all-orders eikonal-resummed finite $4$D bound $g_2 \ge -259/M^4$~\cite[Eq.~(5.19)]{ChangPM25}: because $G_{\Ecal} = G M^2 \log(M/\Ecal)$ depends on the arbitrary detector resolution $\Ecal$, a $0.5\%$ shift ($65.7 \to 65.347$) has modest standalone phenomenological weight, whereas certifying the perturbative coefficient matters mathematically by eliminating finite-spin truncation and bracketing the exact eikonal floor $64$.
+  \item \emph{Exact analytical eikonal floors via Siegel--Tur\'an and Manov--Rudin:} In the eikonal limit $s \to \infty$ at fixed $B = 2\ell q_{\max}/\sqrt{s}$ (so $x = 3 q_{\max}^2/s = M^2/s \to 0$ with $2 + xu^2 \to 2$ in the $stu$ kernel, and $x = q_{\max}^2/s \to 0$ with $(1-xu^2/2)^{-p_H} \to 1$ in the fixed-$t$ kernels), Mehler--Heine asymptotics give $P_{2m}(\sqrt{(1-xu^2)/(1+xu^2/3)}) \to J_0(Bu)$ and $P_{J-h}^{(0,2h)}(1-2xu^2) \to J_0(Bu)$ uniformly on $u \in [0, 1]$ (with dominated convergence on $[0, 1]$ for any bounded continuous weight). Hence every admissible compactly supported smearing weight $g(u) = u F(u)$ with $F$ continuous on $[0, 1]$, $F(1) = 0$, and $g(u) \sim a_1 u$ ($u \to 0^+$) must satisfy
+  \begin{equation}
+    \widehat{F}(B) \;:=\; \int_0^1 u\, F(u)\, J_0(Bu)\, du \;\ge\; 0 \qquad (\forall B \ge 0), \qquad F(u) \;:=\; \frac{g(u)}{u},
+    \label{eq:bessel-hankel}
+  \end{equation}
+  subject to $\int_0^1 u F(u)\,du = 1$ (and $\int_0^1 u^3 F(u)\,du = 0$ when $u^2$-elimination is enforced). Viewing $F(|x|)$ as a continuous radial positive-definite function supported on the closed unit disk $\overline{B_1} \subset \R^2$ with $\int_{B_1} F(x)\,d^2x = 2\pi$ and 2D Fourier transform $\hat{F} = 2\pi \widehat{F} \ge 0$, the unconstrained problem minimizes $F(0) = g'(0) = 2\zeta$. By the classic Siegel--Tur\'an extremal theorem for the unit disk~\cite{Siegel35,Gorbachev00,Gorbachev01,KR03}, $\sup\{\int_{B_1} F / F(0)\} = |B_{1/2}| = \frac{\pi}{4}$ (attained by $\mathbf{1}_{B_{1/2}} * \mathbf{1}_{B_{1/2}}$), giving the sharp unconstrained floor
+  \begin{equation}
+    \zeta_{\mathrm{exact}} \;=\; \frac{F(0)}{2} \;\ge\; 4 \qquad (\text{without $u^2$-elimination}).
+    \label{eq:siegel-turan}
+  \end{equation}
+  When $u^2$-elimination ($\int_{B_1}|x|^2 F(x)\,d^2x = 0$) is additionally imposed—as in the $stu$-symmetric scalar bound ($C_\phi = 3 F(0)$) and our two improved fixed-$t$ sectors ($\zeta_{\mathrm{imp}} = F(0)/2$)—applying Rudin's half-ball factorization~\cite{Rudin70,KR03} together with the radial-weight Tur\'an operator framework of Manov~\cite{Manov24} and Gorbachev--Manov~\cite{GM26} yields an \emph{exact} sharp analytical eikonal floor:
+\end{enumerate}
+
+\begin{proposition}[Exact analytical eikonal floor for $u^2$-eliminated functionals]
+\label{prop:manov-floor}
+Let $F(|x|)$ be any continuous radial positive-definite function supported in the closed unit disk $\overline{B_1} \subset \R^2$ satisfying $\int_{B_1} F(x)\,d^2x = 2\pi$ and $\int_{B_1} |x|^2 F(x)\,d^2x = 0$. Then
+\begin{equation}
+  F(0) \;\ge\; \frac{64}{3},
+  \qquad\text{equivalently}\qquad
+  \zeta_{\mathrm{imp}} \;=\; \frac{F(0)}{2} \;\ge\; \frac{32}{3} \;\approx\; 10.6667,
+  \qquad
+  C_\phi \;=\; 3 F(0) \;\ge\; 64.
+  \label{eq:manov-floor}
+\end{equation}
+Moreover, equality is attained in the relaxed eikonal problem by the normalized rotationally averaged autocorrelation on $\overline{B_1}$ of the half-disk function $f(x) = 2 - 8|x|^2 + \frac{8}{\sqrt{3}}\,x_1$ supported on $B_{1/2}$.
+\end{proposition}
+
+\begin{proof}
+By standard radial mollification and rescaling $F_\varepsilon(x) := (1+\varepsilon)^2 (F * \phi_\varepsilon * \widetilde{\phi_\varepsilon})((1+\varepsilon)x)$ with $\phi_\varepsilon \in C_c^\infty(B_{\varepsilon/3})$ radial and $\int \phi_\varepsilon = 1$, the convolution $F * \phi_\varepsilon * \widetilde{\phi_\varepsilon}$ is supported in $\overline{B_{1 + 2\varepsilon/3}}$, so each $F_\varepsilon$ is smooth, radial, positive definite, and compactly supported \emph{strictly inside the open unit disk} $B_1$ (specifically in $\overline{B_{(1+2\varepsilon/3)/(1+\varepsilon)}} \subset B_1$), with $\int_{B_1} F_\varepsilon = 2\pi$, $\int_{B_1}|x|^2 F_\varepsilon = O(\varepsilon^2)$, and $F_\varepsilon(0) \to F(0)$ as $\varepsilon \to 0^+$. By Rudin's $C^\infty$ half-ball factorization theorem~\cite{Rudin70} (see~\cite[Sec.~3, Thm.~C]{KR03}, and the weighted ball Tur\'an framework of Manov~\cite[Remark~2]{Manov24}—explicitly covering dimension $n = 2$ for continuous weights—and Gorbachev--Manov~\cite{GM26}), $F_\varepsilon$ admits a uniformly convergent decomposition $F_\varepsilon = \sum_{k=1}^\infty f_k * \widetilde{f_k}$ with $f_k \in C_c^\infty(B_{1/2})$ ($\widetilde{f_k}(x) := \overline{f_k(-x)}$) and $F_\varepsilon(0) = \sum_{k=1}^\infty \|f_k\|_{L^2(B_{1/2})}^2$.
+
+Introduce the continuous radial weight $\rho(x) := 1 - 3|x|^2$ and the compact self-adjoint integral operator $(T_\rho h)(x) := \int_{B_{1/2}} \rho(x - y)\,h(y)\,d^2y$ on $L^2(B_{1/2})$. With respect to normalized area measure $d\mu := \frac{4}{\pi}d^2x$ on $B_{1/2}$ (area $|B_{1/2}| = \frac{\pi}{4}$), the four functions $e_0(x) = 1$, $e_1(x) = \sqrt{192}(|x|^2 - \frac{1}{8})$, $\ell_1(x) = 4x_1$, and $\ell_2(x) = 4x_2$ are orthonormal, and expanding $1 - 3|x-y|^2 = 1 - 3|x|^2 - 3|y|^2 + 6 x\cdot y$ gives the exact finite-rank representation
+\begin{equation}
+  T_\rho \;=\; \frac{\pi}{4}\left[\begin{pmatrix} 1/4 & -3/\sqrt{192} \\ -3/\sqrt{192} & 0 \end{pmatrix}_{\{e_0, e_1\}} \oplus \frac{3}{8} I_{\{\ell_1, \ell_2\}} \oplus 0\right].
+\end{equation}
+The $2\times 2$ radial block has trace $\frac{1}{4}$ and determinant $-\frac{3}{64}$, hence eigenvalues $\frac{3}{8}$ and $-\frac{1}{8}$; the two linear eigenvalues also equal $\frac{3}{8}$, and the orthogonal complement lies in $\ker T_\rho$. Therefore $\lambda_{\max}(T_\rho) = \frac{\pi}{4}\cdot\frac{3}{8} = \frac{3\pi}{32}$. For every $f_k$, $\int_{B_1} \rho(x)(f_k * \widetilde{f_k})(x)\,d^2x = \langle f_k, T_\rho f_k\rangle_{L^2(B_{1/2})} \le \frac{3\pi}{32}\|f_k\|_{L^2(B_{1/2})}^2$. Summing over $k$ and taking $\varepsilon \to 0^+$ (so $\int_{B_1}(1-3|x|^2)F_\varepsilon\,d^2x \to 2\pi$) gives $2\pi \le \frac{3\pi}{32} F(0)$, proving Eq.~\eqref{eq:manov-floor}.
+
+For attainment, $f(x) := 2 - 8|x|^2 + \frac{8}{\sqrt{3}}\,x_1$ on $B_{1/2}$ combines the radial and linear $\frac{3\pi}{32}$-eigenfunctions ($e_0 - \frac{1}{\sqrt{3}} e_1 = 2 - 8|x|^2$ and $\ell_1 = 4x_1$). Direct integration on $B_{1/2}$ gives $\int_{B_{1/2}} f = \frac{\pi}{4}$, $\int_{B_{1/2}} |x|^2 f = \frac{\pi}{48}$, $\int_{B_{1/2}} x_1 f = \frac{\pi}{8\sqrt{3}}$, and $\int_{B_{1/2}} f^2 = \frac{2\pi}{3}$. Thus the rotationally averaged autocorrelation $F_{\mathrm{ext}}(x) := \frac{32}{\pi}\int_{SO(2)} (f * \widetilde{f})(Rx)\,dR$ is continuous, radial, positive definite, supported on $\overline{B_1}$, and satisfies $\int_{B_1} F_{\mathrm{ext}} = \frac{32}{\pi}(\frac{\pi}{4})^2 = 2\pi$, $\int_{B_1}|x|^2 F_{\mathrm{ext}} = \frac{32}{\pi}[2(\frac{\pi}{48})(\frac{\pi}{4}) - 2(\frac{\pi}{8\sqrt{3}})^2] = 0$, and $F_{\mathrm{ext}}(0) = \frac{32}{\pi}\cdot\frac{2\pi}{3} = \frac{64}{3}$. Every rational step of the operator spectrum and attainment moments is independently checked in \code{verify.py}.
+\end{proof}
+
+Combining Theorem~\ref{thm:stu-scalar} with Proposition~\ref{prop:manov-floor} establishes the rigorous two-sided bracket using a sharp eikonal lower bound:
+\begin{equation}
+  64 \;\le\; C_{\phi,\mathrm{optimal}} \;\le\; \frac{10{,}651{,}644}{163{,}001} \;\approx\; 65.3471083
+  \label{eq:stu-bracket}
+\end{equation}
+within the single-functional, $u^2$-eliminated class: our certified all-spin witness lies within \textbf{$2.105\%$} of the exact analytical eikonal floor (Figure~\ref{fig:stu}(b)). Note, however, that while $f(x)$ attains equality in the relaxed eikonal problem of Proposition~\ref{prop:manov-floor}, its normalized autocorrelation $g_{\mathrm{ext}}(u) = u F_{\mathrm{ext}}(u)$ does \emph{not} satisfy all finite-spin partial-wave positivity constraints: numerical 2D Gauss--Legendre quadrature yields $P_{30,0}^{\psi_{\mathrm{ext}}}(17/200) \approx -2.8756\times 10^{-4} < 0$ at $\ell = 30, x = 17/200$. To see rigorously that this negative value (conditioned on its sign) forces a strict gap $C_{\phi,\mathrm{optimal}} > 64$, let $\{F_n\}$ be any admissible minimizing sequence with $F_n(0) \to 64/3$, and choose diagonal mollifiers $\varepsilon_n \to 0^+$ with $F_{n,\varepsilon_n} = \sum_k f_{n,k} * \widetilde{f_{n,k}}$, $f_{n,k} \in C_c^\infty(B_{1/2})$, $F_{n,\varepsilon_n}(0) \to 64/3$, $\int_{B_1} F_{n,\varepsilon_n} = 2\pi$, and $\int_{B_1}|x|^2 F_{n,\varepsilon_n} \to 0$. First, because $T_\rho$ has top eigenvalue $\frac{3\pi}{32}$ on the 3D eigenspace $E_{\mathrm{top}} = \mathrm{span}\{v_r, \ell_1, \ell_2\}$ ($v_r := 2 - 8|x|^2$) and remaining spectrum $\{0, -\frac{\pi}{32}\}$, the spectral gap $\frac{3\pi}{32}$ gives $\frac{3\pi}{32}\sum_k \|P_\perp f_{n,k}\|_2^2 \le \sum_k \langle f_{n,k}, (\frac{3\pi}{32}I - T_\rho)f_{n,k}\rangle = \frac{3\pi}{32}F_{n,\varepsilon_n}(0) - \int_{B_1}\rho F_{n,\varepsilon_n} \to 0$, hence $\sum_k \|P_\perp f_{n,k}\|_2^2 \to 0$. Second, on $E_{\mathrm{top}}$, $SO(2)$-orthogonality of angular momenta $m = 0$ ($v_r$) versus $m = \pm 1$ ($\ell_1, \ell_2$) eliminates radial--linear cross-terms under rotational averaging $\mathrm{avg}_{SO(2)}(h*\tilde{h})$, reducing any positive-definite sum $\sum_k \mathrm{avg}_{SO(2)}(P_{\mathrm{top}} f_{n,k} * \widetilde{P_{\mathrm{top}} f_{n,k}})$ to the 2D cone $A_n F_{\mathrm{rad}} + B_n F_{\mathrm{lin}}$ ($A_n, B_n \ge 0$, where $F_{\mathrm{rad}} := v_r * \widetilde{v_r}$ and $F_{\mathrm{lin}} := \mathrm{avg}_{SO(2)}(\ell_1 * \widetilde{\ell_1})$), on which the two moment limits $\int_{B_1} F = 2\pi$ and $\int_{B_1}|x|^2 F = 0$ uniquely determine $(A_n, B_n) \to (A_{\mathrm{ext}}, B_{\mathrm{ext}})$ and hence $F_{\mathrm{ext}}$. Third, splitting $f_{n,k} = P_{\mathrm{top}} f_{n,k} + P_\perp f_{n,k}$ and applying Young's inequality $\|g * \tilde{h}\|_\infty \le \|g\|_2\|h\|_2$ together with Cauchy--Schwarz shows $\|F_{n,\varepsilon_n} - (A_n F_{\mathrm{rad}} + B_n F_{\mathrm{lin}})\|_\infty \le 2\bigl(\sum_k \|f_{n,k}\|_2^2\bigr)^{1/2}\bigl(\sum_k \|P_\perp f_{n,k}\|_2^2\bigr)^{1/2} + \sum_k \|P_\perp f_{n,k}\|_2^2 \to 0$, establishing uniform ($L^\infty$) convergence $F_{n,\varepsilon_n} \to F_{\mathrm{ext}}$ on $\overline{B_1}$; since $|F_n| \le F_n(0)$ and the radial test kernel $K(|y|) := \frac{1}{2\pi}(2 + x|y|^2)P_{30}(\sqrt{(1-x|y|^2)/(1+x|y|^2/3)})$ at $x = 17/200$ is uniformly continuous on $\overline{B_1}$, moving the mollifier and $(1+\varepsilon_n)$-rescaling onto $K$ gives $P_{30,0}^{\psi_n}(17/200) - P_{30,0}^{\psi_{n,\varepsilon_n}}(17/200) \to 0$ and hence $P_{30,0}^{\psi_n}(17/200) \to P_{30,0}^{\psi_{\mathrm{ext}}}(17/200) < 0$. Thus, conditioned on the numerically verified sign $P_{30,0}^{\psi_{\mathrm{ext}}}(17/200) < 0$, the true all-spin optimum within the single-functional class lies strictly above $64$. Conversely, because higher-$n$ arcs are $1/s$-suppressed in the eikonal limit, the floor $64$ also illuminates Chang--Parra-Martinez's multi-functional finite-grid bound $64.8$, while Eq.~\eqref{eq:stu-bracket} remains strictly qualified to the single-functional, $u^2$-eliminated class.
+
+% ==============================================================================
+\section{Zero-\texorpdfstring{$\EIR$}{E\_IR} Fixed-\texorpdfstring{$t$}{t} One-Loop Bounds for Scalars, Photons, and Four-Gravitons}
+\label{sec:frs}
+
+\subsection{Leading-Log Normalization Equivalence Between Dimensional Regularization and Stripped Amplitudes}
+\label{sec:frs-norm}
+
+Fernandez, Ruhdorfer, and Serra~\cite[Sec.~4.2--4.3 \& App.~F]{FRS26} formulate fixed-$t$ dispersion relations for $2\to 2$ scattering of scalars ($h=0, n=1$), photons ($h \in \{0, 2\}, n=0$), and four-gravitons ($h \in \{0, 4\}, n=0$). Because~\cite[Sec.~4.2]{FRS26} absorbs the kinematic helicity factor $(1-z)^h$ directly into the spinor prefactor $\langle 23\rangle^h[14]^h$, the helicity-stripped Wigner $d$-function simplifies verbatim to $\tilde{d}_{h,h}^{J,0}(1 - 2z) = P_{J-h}^{(0, 2h)}(1 - 2z)$. Setting $x = q^2/s \in (0, x_{\max}]$ with $x_{\max} = q^2/\bar{s} \le \frac{1}{10}$, the $\epsilon = 0$ UV partial-wave kernel is
+\begin{equation}
+  \Psi_J^{(h)}(x) \;=\; \int_0^1 \frac{g(u)\, P_{J-h}^{(0, 2h)}(1 - 2 x u^2)}{(1 - x u^2/2)^{2n+1}}\, du,
+  \qquad p_H := 2n + 1 \in \{3, 1, 1\}.
+  \label{eq:frs-kernel}
+\end{equation}
+Here $g(u)$ is normalized to $\int_0^1 g(u)\,du = 1$ with $g(u) \sim g'(0) u$ as $u \to 0^+$. In~\cite[Sec.~4.2, Eq.~(4.27)]{FRS26}, the authors instead normalize $\psi(p) \sim p$ ($a_1 = 1$) with $\int_0^q dp\,\psi(p) = q^2 \hat{I}_0 = q^2/g'(0)$. In~\cite{FRS26}, the Wilson coefficients carry their standard canonical mass dimensions $[c_2] = [\alpha_2] = [g_4] = M^{-4}$ and $[c_3] = [\alpha_3] = [g_5] = [g_3^2/\MP^2] = M^{-6}$ (with $[q^2] = [\bar{s}] = M^2$, so $[q^2 c_3] = [q^2 \alpha_3] = [q^2(g_3^2/\MP^2 + g_5/2)] = M^{-4}$). Smearing the three tree/one-loop infrared representations of~\cite[Sec.~4.3]{FRS26}—namely $B_1^{4\phi}|_{\mathrm{IR}}^{\mathrm{tree}} = -1/(\MP^2 t) + 2c_2 - c_3 t + \cdots$, $B_0^{4\gamma}|_{\mathrm{IR}}^{\mathrm{tree}} = -1/(\MP^2 t) + \alpha_2 - \frac{1}{2}\alpha_3 t + \cdots$, and $\MP^4 B_0^{4h}|_{\mathrm{IR}} = (-t/\mu^2)^{-\epsilon}/(4\pi^2\epsilon\bar{s}t) + g_4 - (g_3^2/\MP^2 + g_5/2)t + \cdots$—against $\int_0^q dp\, p^{-2\epsilon}\psi(p)$ using $\int_0^q dp\, p^{-2\epsilon}\psi(p)/p^2 = -\frac{1}{2\epsilon} + O(\epsilon^0)$ (and $-\frac{1}{4\epsilon}$ for the $p^{-2\epsilon}/p^2$ graviton one-loop pole) yields~\cite[Sec.~4.3, Eqs.~(4.33), (4.37), (4.41)]{FRS26}:
+\begin{equation}
+  c_2 \;\ge\; \frac{1/(2\hat{I}_0)}{2 q^2 \MP^2 \epsilon}, \qquad
+  \alpha_2 \;\ge\; \frac{1/(2\hat{I}_0)}{q^2 \MP^2 \epsilon}, \qquad
+  g_4 \;\ge\; -\frac{1/(2\hat{I}_0)}{8\pi^2 q^2 \bar{s}\,\epsilon^2},
+  \qquad \text{with}\quad \zeta \;\equiv\; \frac{1}{2 \hat{I}_0} \;=\; \frac{g'(0)}{2}
+  \label{eq:zeta-def}
+\end{equation}
+identically across all three sectors at leading pole order. Passing to four-dimensional stripped amplitudes on $p \in [\Ecal, q]$ replaces $-\frac{1}{2\epsilon} \mapsto \int_{\Ecal}^q dp/p = \log(q/\Ecal)$ (i.e., $1/\epsilon \leftrightarrow -2\log(q/\Ecal)$ at leading-logarithmic order; the dimensional-regularization comparison likewise assumes uniform-in-$J$ stability as $\epsilon \to 0^-$). Writing $\lambda_{\mathrm{det}} := \bar{s}\log(q/\Ecal)/(4\pi\MP)^2$ and $I_2 := \int_0^1 u^2 g(u)\,du$, the normalized stripped IR-minus-UV dispersion identities (Hypothesis~\textup{(H4)}) take the form
+\begin{align}
+  c_2(\bar{s}) + \tfrac{1}{2} I_2 q^2 c_3 + \frac{\zeta}{q^2\MP^2}\log\!\left(\frac{q}{\Ecal}\right)\!\bigl(1 - 4\lambda_{\mathrm{det}} + O(\lambda_{\mathrm{det}}^2)\bigr) + O(\lambda_{\mathrm{det}}\,c_2) + O\!\left(\frac{1}{q^2\MP^2}\right) + O(q^4 c_4)
+  &\nonumber\\
+  &\hspace{-6.8cm}=\; \sum_{J \in 2\N} \int_{\bar{s}}^\infty d\mu_J^{(0)}(s)\,\Psi_J^{(0)}\!\left(\frac{q^2}{s}\right), \label{eq:frs-disp-sc}\\
+  \alpha_2(\bar{s}) + \tfrac{1}{2} I_2 q^2 \alpha_3 + \frac{2\zeta}{q^2\MP^2}\log\!\left(\frac{q}{\Ecal}\right)\!\bigl(1 - 4\lambda_{\mathrm{det}} + O(\lambda_{\mathrm{det}}^2)\bigr) + O(\lambda_{\mathrm{det}}\,\alpha_2) + O\!\left(\frac{1}{q^2\MP^2}\right) + O(q^4 \alpha_4)
+  &\nonumber\\
+  &\hspace{-6.8cm}=\; \sum_{h\in\{0,2\}}\sum_{J\ge h} \int_{\bar{s}}^\infty d\mu_J^{(h)}(s)\,\Psi_J^{(h)}\!\left(\frac{q^2}{s}\right), \label{eq:frs-disp-ph}\\
+  g_4(\bar{s}) + I_2 q^2\!\left(\frac{g_3^2}{\MP^2} + \frac{g_5}{2}\right) + \frac{8\zeta}{(4\pi)^2 q^2\bar{s}}\log^2\!\left(\frac{q}{\Ecal}\right)\!\bigl(1 + O(\lambda_{\mathrm{det}})\bigr) + O(\lambda_{\mathrm{det}}\,g_4) + O\!\left(\frac{\log(q/\Ecal)}{q^2\bar{s}}\right) + O(q^4 g_6)
+  &\nonumber\\
+  &\hspace{-6.8cm}=\; \sum_{h\in\{0,4\}}\sum_{J\ge h} \int_{\bar{s}}^\infty d\mu_J^{(h)}(s)\,\Psi_J^{(h)}\!\left(\frac{q^2}{s}\right), \label{eq:frs-disp-gr}
+\end{align}
+with $d\mu_J^{(h)}(s) \ge 0$, reproducing~\cite[App.~F, Eqs.~(F.8)--(F.9)]{FRS26} and the corrected four-graviton bound Eq.~\eqref{eq:g4-corrected} below with the same constant $\zeta = g'(0)/2$. Thus our exact rational $\zeta_{\phi,\gamma,h}$ compare one-for-one with the unoptimized leading-log constants $\zeta_\phi \approx 90$ and $\zeta_{\gamma,h} \approx 70$ of~\cite{FRS26}.
+
+\subsection{Five Certified Exact-Rational All-Spin Zero-\texorpdfstring{$\EIR$}{E\_IR} Bounds}
+\label{sec:frs-bounds}
+
+Choosing $g(u) = (1-u)^4 \sum_{k=1}^{N_{\mathrm{deg}}} a_k u^k$ enforces $g(1) = g'(1) = g''(1) = g'''(1) = 0$, so both boundary terms in the unweighted Jacobi Sturm--Liouville double integration by parts vanish identically across every helicity weight $\bhel = 2h \in \{0, 4, 8\}$. Reusing the elementary Sonin--P\'olya bump constants $C_4 = \frac{128}{25}$ and $C_8 = 6$ and universal remainder bounds from Part~I~\cite{WhetstonePartI} (derived self-containedly in Appendix~\ref{app:reg2-iv}, \code{AnalyticCore4D}, \code{AnalyticCoreEM4D}) together with our zero-$\EIR$ three-region partition (Theorem~\ref{thm:three-region}) yields:
+
+\begin{theorem}[Unconditional zero-$\EIR$ all-spin fixed-$t$ kernel positivity]
+\label{thm:frs-all}
+On $x = q^2/s \in (0, x_{\max}]$ with $x_{\max} = q^2/\bar{s} \le \frac{1}{10}$, each of the five exact rational polynomials $g(u) = (1-u)^4 \sum_{k=1}^{N_{\mathrm{deg}}} a_k u^k$ tabulated in Appendix~\ref{app:witnesses} satisfies $\int_0^1 g(u)\,du = 1$, $g(0) = g(1) = g'(1) = g''(1) = g'''(1) = 0$, and unconditional kernel nonnegativity $\Psi_J^{(h)}(x) \ge 0$ for \emph{every} admissible spin $J \ge h$ ($J \in 2\N$ for $h = 0$; $J \in \N_{\ge h}$ for $h \in \{2, 4\}$) and \emph{every} continuous $x \in (0, x_{\max}]$ with $\EIR \equiv 0$ (and strictly positive Region~II tail floor), with exact rational constants $\zeta = g'(0)/2$ given by
+\begin{equation}
+  \zeta_\phi = \frac{1{,}005{,}487}{185{,}624} \approx 5.4168, \quad
+  \zeta_\gamma = \frac{137{,}317}{25{,}126} \approx 5.4651, \quad
+  \zeta_h = \frac{947{,}455}{169{,}194} \approx 5.5998,
+  \label{eq:frs-kern-base}
+\end{equation}
+and, with the additional exact moment condition $I_2 = \int_0^1 u^2 g(u)\,du = 0$,
+\begin{equation}
+  \zeta_\gamma^{\mathrm{imp}} \;=\; \frac{2{,}068{,}593}{145{,}214} \;\approx\; 14.2451,
+  \qquad
+  \zeta_h^{\mathrm{imp}} \;=\; \frac{1{,}925{,}497}{133{,}022} \;\approx\; 14.4750.
+  \label{eq:frs-imp-res}
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Conditional zero-$\EIR$ fixed-$t$ 1-loop 4D scalar, photon, and 4-graviton bounds]
+\label{cor:frs-phys}
+Under Physical Hypotheses~\textup{(H1)}--\textup{(H4)}—specifically Eqs.~\eqref{eq:frs-disp-sc}--\eqref{eq:frs-disp-gr} in the leading-log regime $\log(q/\Ecal) \gg |c_g|$ with perturbative $\lambda_{\mathrm{det}} := \bar{s}\log(q/\Ecal)/(4\pi\MP)^2 \ll 1$, $q^2/\bar{s} \le \frac{1}{10}$, and the weak-coupling hierarchy of~\cite[Sec.~4.1]{FRS26}—Theorem~\ref{thm:frs-all} implies
+\begin{align}
+  c_2(\bar{s}) &\;\ge\; -\frac{\zeta_\phi}{q^2 \MP^2}\log\!\left(\frac{q}{\Ecal}\right)\!\left(1 - 4\lambda_{\mathrm{det}} + O(\lambda_{\mathrm{det}}^2)\right) + O(\lambda_{\mathrm{det}}\,c_2) + O\!\left(\frac{1}{q^2\MP^2}\right) + O(q^2 c_3) + O(q^4 c_4), \label{eq:frs-sc}\\
+  \alpha_2(\bar{s}) &\;\ge\; -\frac{2\zeta_\gamma}{q^2 \MP^2}\log\!\left(\frac{q}{\Ecal}\right)\!\left(1 - 4\lambda_{\mathrm{det}} + O(\lambda_{\mathrm{det}}^2)\right) + O(\lambda_{\mathrm{det}}\,\alpha_2) + O\!\left(\frac{1}{q^2\MP^2}\right) + O(q^2 \alpha_3) + O(q^4 \alpha_4), \label{eq:frs-ph}\\
+  g_4(\bar{s}) &\;\ge\; -\frac{8\zeta_h}{(4\pi)^2 q^2 \bar{s}}\log^2\!\left(\frac{q}{\Ecal}\right)\!\bigl(1 + O(\lambda_{\mathrm{det}})\bigr) + O(\lambda_{\mathrm{det}}\,g_4) + O\!\left(\frac{\log(q/\Ecal)}{q^2\bar{s}}\right) + O\!\left(q^2\!\left[\frac{g_3^2}{\MP^2} + \frac{g_5}{2}\right]\right) + O(q^4 g_6), \label{eq:g4-corrected}
+\end{align}
+where the mixed detector-log contact remainders $O(\lambda_{\mathrm{det}}\,c_2)$, $O(\lambda_{\mathrm{det}}\,\alpha_2)$, and $O(\lambda_{\mathrm{det}}\,g_4)$ are displayed explicitly because the universal Weinberg soft factor multiplies contact tree amplitudes as well (generating nonzero mixed contact-log terms not cancelled by the weight normalization), the higher-derivative $O(q^4 c_4)$, $O(q^4 \alpha_4)$, and $O(q^4 g_6)$ remainders are retained explicitly alongside the $O(q^2)$ Wilson terms (avoiding any implicit assumption on ratios such as $c_4/c_3$ when an intermediate coefficient vanishes or is suppressed), the non-logarithmic $O(1/(q^2\MP^2))$ remainders in Eqs.~\eqref{eq:frs-sc}--\eqref{eq:frs-ph} absorb the $g$-dependent tree-pole constant $c_g := \frac{1}{g'(0)}\int_0^1 \frac{g(u) - g'(0)u}{u^2}\,du$ (which evaluates to $c_g \in [-1.27, -1.24]$ for our three base functionals—specifically $-1.2465, -1.2529, -1.2656$—to $-1.5778$ and $-1.5849$ for the two $u^2$-eliminated functionals, and to $-1.5132$ for $g_{\mathrm{stu}}$), and Eq.~\eqref{eq:g4-corrected} drops subleading single-logarithmic $O(\log(q/\Ecal)/(q^2\bar{s}))$ and higher-loop $O(\lambda_{\mathrm{det}}\log^2(q/\Ecal)/(q^2\bar{s}))$ terms. Using the two $I_2 = 0$ certificates Eq.~\eqref{eq:frs-imp-res} eliminates the \emph{polynomial} tree-level $O(q^2)$ linear-$t$ subleading EFT contributions ($O(q^2\alpha_3)$ and $O(q^2[g_3^2/\MP^2 + g_5/2])$) identically—leaving the explicit higher-derivative $O(q^4 \alpha_4)$ and $O(q^4 g_6)$ operators together with mixed detector-log and non-polynomial $t\log(-t)$ loop-running terms.
+\end{corollary}
+
+As shown in Table~\ref{tab:master} and Figure~\ref{fig:frs}, the certified bounds sharpen the unoptimized constants quoted in~\cite{FRS26} by $12.5\times$--$16.6\times$ (and $4.8\times$--$4.9\times$ with exact $t$-linear elimination) while sitting at $1.35\times$--$1.40\times$ of the exact Siegel--Tur\'an floor $\zeta = 4$ and at $1.34\times$--$1.36\times$ of the exact Manov--Rudin floor $\zeta_{\mathrm{imp}} = \frac{32}{3}$ (Proposition~\ref{prop:manov-floor}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_sector_bounds_comparison.pdf}
+\caption{Fixed-$t$ stripped one-loop 4D gravitational positivity across scalars, photons, and four-gravitons ($x = q^2/s \in (0, x_{\max}]$ with $x_{\max} = q^2/\bar{s} \le 0.1$, $\EIR \equiv 0$). \textbf{(a)}~Certified positivity constants $\zeta = g'(0)/2$ compared against the unoptimized parametric benchmarks of~\cite{FRS26} ($\approx 90, 70, 70$) and the two proved exact eikonal floors: Siegel--Tur\'an $\zeta = 4$~\cite{Siegel35,Gorbachev00,Gorbachev01,KR03} (base sectors) and Manov--Rudin $\zeta_{\mathrm{imp}} = 32/3 \approx 10.67$ (Proposition~\ref{prop:manov-floor}, $u^2$-eliminated sectors). \textbf{(b)}~Representative certified partial-wave profiles $(1+\beff^3)\Psi_{40}^{(h)}(x)$ across all three helicity weights $\bhel \in \{0, 4, 8\}$ on $\beff \in [0, 25.6]$ (illustrating strict positivity and the onset of $w_0/\beff^3$ asymptotic decay toward $w_0 \approx 10$; the certified Region~II asymptotic regime begins at $b_0 = 26, 40, 43$ respectively).}
+\label{fig:frs}
+\end{figure}
+
+\subsection{Technical Clarifications on Fernandez--Ruhdorfer--Serra}
+\label{sec:frs-notes}
+
+\begin{remark}[Constructive technical notes on~\cite{FRS26}]
+\label{rem:frs-notes}
+Cross-checking the primary source equations of~\cite{FRS26} against our exact-rational certificates surfaces one definite dimensional/logarithmic correction and two diagnostic observations:
+\begin{enumerate}\setlength{\itemsep}{2pt}
+  \item \emph{Definite dimensional and logarithmic correction to~\cite[App.~F, Eq.~(F.10)]{FRS26}:} In~\cite[Sec.~2, Eq.~(2.3)]{FRS26}, the four-graviton EFT amplitude is normalized as $\mathcal{A}^{\mathrm{EFT}} = \langle 23\rangle^4 [14]^4 \MP^{-4}(g_4 + \cdots)$, so $[g_4] = M^{-4}$ and $\MP^4 B_0^{4h}|_{\mathrm{IR}}^{\mathrm{tree}} = g_4 + \cdots$ (consistent with their dimensional-regularization bound Eq.~(4.41), $g_4 \ge -\zeta/(8\pi^2 q^2\bar{s}\epsilon^2)$). In~\cite[App.~F, Eq.~(F.7)]{FRS26}, $\MP^4 B_0^{4h}|_{\mathrm{IR,GR}}^{\Ecal,\mathrm{loop}} = -\log(-t/\Ecal^2)/(4\pi^2\bar{s}t) = +2\log(p/\Ecal)/(4\pi^2\bar{s}p^2)$. Smearing against $g(p/q)$ on $p \in [\Ecal, q]$ integrates $2\int_{\Ecal}^q \log(p/\Ecal)\,dp/p = \log^2(q/\Ecal)$ (matching $1/\epsilon^2 \leftrightarrow 4\log^2(q/\Ecal)$ in Eq.~(4.41)) and gives Eq.~\eqref{eq:g4-corrected}, $-\frac{8\zeta_h}{(4\pi)^2 q^2 \bar{s}}\log^2(q/\Ecal)$. The printed Eq.~(F.10) of~\cite{FRS26}, $-\frac{8\zeta_h}{q^2\bar{s}}\frac{\log(q/\Ecal)}{(4\pi\MP)^2}$, omits the square on $\log(q/\Ecal)$ and retains an extraneous factor of $\MP^{-2}$ of mass dimension $M^{-2}$.
+  \item \emph{Tentative note on the finite $N_\sigma$ coefficient (\cite[Sec.~4.3.3, Eqs.~(4.40)--(4.41)]{FRS26}):} In~\cite[Eq.~(4.40)]{FRS26}, the $t$-independent scalar-loop constant is $\frac{1}{4\pi^2}\cdot\frac{3}{4\bar{s}^2}\cdot\frac{N_\sigma}{360} = \frac{N_\sigma}{1920\pi^2\bar{s}^2}$, which already includes the factor $\frac{3}{4}$. Because both $g_4$ and this constant are independent of $t$, smearing against any normalized functional yields $\zeta' = 1$ identically relative to the $g_4$ coefficient; the printed $\zeta' = 0.75$ in Eq.~(4.41) therefore appears inconsistent with Eq.~(4.40) (pending confirmation of any intermediate convention from the authors of~\cite{FRS26}).
+  \item \emph{Conditioning diagnostic on the displayed parameters in~\cite[Sec.~4.3, Footnote~20]{FRS26}:} Direct evaluation of the printed four-digit scalar parameters $(a_1, a_2, a_4, a_6, a_7) = (1, -8.845, -0.152, 62.04, -21.57)$ in~\cite[Eq.~(4.27)]{FRS26} exhibits $300\times$ cancellation ($\sum_r |a_r I_{0,r}| = 2.543$ vs.\ $\hat{I}_0 = 0.008499$), giving $\zeta = 1/(2\hat{I}_0) = 58.83$ and a low-spin negativity at $J = 8, x = 0.1$ of $\Psi_8(0.1) = -7.457\times 10^{-4}$ unnormalized ($-8.775\times 10^{-2}$ normalized to $\hat{I}_0 = 1$) for the exact $p_H = 3$ kernel Eq.~\eqref{eq:frs-kernel}. Because of this high cancellation, shifting $a_7$ by $\Delta a_7 \approx -0.065$ moves $\zeta$ from $58.8$ to $\approx 86$--$90$, whereas independent half-unit-last-place rounding perturbations ($|\Delta a_{2,4}| \le 5\times 10^{-4}$, $|\Delta a_{6,7}| \le 5\times 10^{-3}$) only span $\zeta \in [56.7, 61.2]$ and cannot restore positivity at $J = 8$, pointing to a transcription or parameter-selection difference rather than rounding alone. While this does not imply any defect in the original authors' unprinted high-precision numerical optimization, it illustrates concretely the conditioning and reproducibility fragility noted in~\cite[App.~E]{FRS26} that exact-rational all-spin certificates eliminate by construction.
+\end{enumerate}
+\end{remark}
+
+% ==============================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+Together, Part~I~\cite{WhetstonePartI} and this companion paper establish a reusable exact-rational certification framework—supported by a standalone Lean~4 algebraic witness-checking library for the four primary sectors—for four-dimensional gravitational positivity in both infrared regimes: tree-level hard-cutoff flat-space cones retaining an explicit $\EIR(\pmin)$ remainder on $b > \bmax(\pmin)$ (Part~I), and one-loop infrared-finite stripped dispersion relations with $\EIR \equiv 0$ in the detector scaling limit (Part~II), complementing the alternative flat half-space Dirichlet-reflection construction of Dong~\cite{Dong26}. Three durable lessons emerge. First, once the hard momentum-transfer cutoff is removed by Weinberg stripping, all-spin kernel positivity over $b \in (0, \infty)$ is achievable with compact low-degree rational functionals whose bounds lie within $2.105\%$ of the proved Manov--Rudin analytical eikonal floor $C_\phi \ge 64$ in the $stu$-symmetric scalar channel and at $1.34\times$--$1.40\times$ of the proved Siegel--Tur\'an ($\zeta \ge 4$) and Manov--Rudin ($\zeta_{\mathrm{imp}} \ge \frac{32}{3}$) floors across fixed-$t$ scalar, photon, and four-graviton scattering. Second, the uniform associated-Legendre Sonin--P\'olya bound (Theorem~\ref{thm:sonin-polya}) and the denominator-free $v$-substitution (Proposition~\ref{prop:vsub}) extend exact Sturm--Liouville and 2D Bernstein certification cleanly to nonlinear crossing angles without exponential $e^{b_0}$ amplification in the denominator/weight truncation remainder. Third, our leading-region asymptotic and $80$-digit diagnosis (corroborated by a 2D physical-cutoff smeared-arc check) of the full one-loop amplitude~\cite[Eq.~(C.3)]{Bellazzini25} indicates $\kappa_{\mathrm{1\text{-}loop}} = \frac{1}{4\pi^2}$, matching~\cite{ChangPM25} and~\cite{FRS26} at leading-log order, while highlighting that mixed $O(G_{\Ecal}\hat{c}_{n,k} M^{2n})$ loops enter at the same $O(G_{\Ecal}^2)$ order whenever $\hat{c}_{2,0} M^4 = O(G_{\Ecal})$ (and flagging a sign and $M^2$ dimensional discrepancy between direct contour integration of~\cite[Eq.~(C.4)]{Bellazzini25} and printed~\cite[Eq.~(C.11)]{Bellazzini25}).
+
+Natural directions for future work include certifying subleading $O(G M^2)$, $O(G_{\Ecal}^3)$, mixed $O(G_{\Ecal}\hat{c}_{n,k} M^{2n})$, and finite-resolution $\Ecal > 0$ corrections away from the detector scaling limit, certifying coupled multi-channel gravity--gauge--matter sum rules, and formalizing both the polynomial-reconstruction step and the continuous-measure spectral integration layer inside Lean~4 so that the remaining classical and Python-verified bridges are closed inside the proof assistant.
+
+% ==============================================================================
+\appendix
+
+\section{Exact Region~II Analytical Derivation and Interval Bounds}
+\label{app:reg2-iv}
+
+\subsection{Explicit \texorpdfstring{$stu$}{stu}-Symmetric Double-IBP Operator and Interval Enclosure}
+
+In Region~II of Theorem~\ref{thm:stu-scalar}, let $\lambda := \ell(\ell+1) = 2m(2m+1)$, $W(u, x) := (2 + x u^2)g(u)$, $A(u,x) := 1 - xu^2$, and $B(u,x) := 1 + xu^2/3$. Using the Legendre ODE on $z(u,x) = \sqrt{A/B}$ (where $\partial_u z = -\frac{4}{3} x u B^{-2} z^{-1}$), a single Sturm--Liouville step (two exact integrations by parts in $u$ with $g(1) = g'(1) = 0$) yields for every $x \in (0, 1)$—and by continuity at $x = 1$, since $W(u, 1) = O((1-u)^2)$ makes $B^2 W/u$ and $A\,\partial_u(B^2 W/u)$ vanish cleanly against $z^{-1} = O((1-u)^{-1/2})$ as $u \to 1^-$—
+\begin{equation}
+  P_{\ell,0}^{\psi_\phi}(x) \;=\; \frac{3}{4 x \lambda}\int_0^1 W_1(u, x)\, P_{2m}\!\bigl(z(u, x)\bigr)\, du,
+  \label{eq:stu-ibp1}
+\end{equation}
+where the first Sturm--Liouville weight is the bivariate rational polynomial of degree $\deg_u(W_1) = 18$, $\deg_x(W_1) = 4$ (for $\deg g = 12$):
+\begin{equation}
+  W_1(u, x) \;:=\; -\partial_u\!\left[u\, A(u,x)\,\partial_u\!\left(\frac{B(u,x)^2 W(u,x)}{u}\right) - \frac{4}{3} u x\, B(u,x)\, W(u,x)\right]
+  \;=\; w_0 + u\, U_1(u, x),
+  \label{eq:stu-W1}
+\end{equation}
+with constant $u=0$ intercept $W_1(0, x) \equiv w_0 = 2(2a_1 - a_2)$ independent of $x$ and remainder polynomial $U_1(u,x)$ of degree $\deg_u(U_1) = 17$, $\deg_x(U_1) = 4$.
+
+Substituting $1 - 2\tau v^2 = z(u, x) = \sqrt{(1-xu^2)/(1+xu^2/3)}$ maps $u \in [0, 1]$ bijectively to $v \in [0, 1]$ with $\tau \in (0, \tfrac{1}{2}]$, $x = 3\tau(1-\tau)/(1-\tau+\tau^2)$, $\alpha(\tau) := \sqrt{(1-\tau)/(1-\tau+\tau^2)} = \sqrt{x/(3\tau)} \in [\sqrt{2/3}, 1]$, and $u(v, \tau) = v\sqrt{r(v, \tau)}$, where
+\begin{equation}
+  r(v, \tau) \;=\; \left(1 + \frac{\tau}{1-\tau}(1 - v^2)\right)\frac{1 - \tau + \tau^2}{1 - \tau v^2 + \tau^2 v^4}.
+  \label{eq:r-cancel}
+\end{equation}
+Expressing $(1-\tau v^2)/(1-\tau)$ in the algebraically cancelled form $1 + \frac{\tau}{1-\tau}(1-v^2)$ avoids interval overestimation near $v = 1$. Writing $\mathrm{fac}_\lambda(\ell) := \frac{4\lambda}{(2\ell+1)^2} = 1 - (2\ell+1)^{-2}$ and $\bII := (2\ell+1)\sqrt{\tau}$, the prefactor in Eq.~\eqref{eq:stu-ibp1} becomes
+\begin{equation}
+  \frac{3}{4 x \lambda} \;=\; \frac{1}{4\tau\lambda\alpha^2} \;=\; \frac{1}{\alpha^2\,\mathrm{fac}_\lambda(\ell)\,\bII^2},
+  \qquad \text{with}\quad \alpha^3 \bII^3 \;=\; \left(\sqrt{\frac{x}{3\tau}}\,(2\ell+1)\sqrt{\tau}\right)^{\!3} \;=\; \beff^3.
+  \label{eq:stu-prefactor}
+\end{equation}
+Changing variables to $v$ and factoring out $\alpha(\tau)^{-1}$ into the prefactor gives
+\begin{equation}
+  P_{\ell,0}^{\psi_\phi}(x) \;=\; \frac{1}{\alpha^3\,\mathrm{fac}_\lambda(\ell)\,\bII^2}\int_0^1 \widetilde{W}_1(v,\tau)\,P_{2m}(1-2\tau v^2)\,dv,
+  \qquad
+  \widetilde{W}_1(v,\tau) \;:=\; \alpha(\tau)\,W_1(u(v,\tau),x)\,\frac{\partial u}{\partial v},
+\end{equation}
+with $\widetilde{W}_1(0,\tau) = w_0$. To extract the leading $\bII^{-1}$ integral without introducing artificial $v=1$ boundary terms from the leading piece, we split $\widetilde{W}_1(v,\tau) = w_0(1 - v^2)^2 + \widetilde{R}_1(v, \tau)$ and apply the $C^1$-extension decomposition on $[0, 1/\sqrt{\tau}]$:
+\begin{equation}
+  (1 - v^2)^2\,\mathbf{1}_{[0,1]}(v) \;=\; \mathbf{1}_{[0, 1/\sqrt{\tau}]}(v) + h_{\mathrm{in}}(v)\,\mathbf{1}_{[0,1]}(v) - \mathbf{1}_{(1, 1/\sqrt{\tau}]}(v),
+  \qquad h_{\mathrm{in}}(v) \;:=\; (1 - v^2)^2 - 1 \;=\; v^2(v^2 - 2).
+  \label{eq:c1-ext}
+\end{equation}
+The full-interval integral evaluates identically by Legendre integration to $w_0\int_0^{1/\sqrt{\tau}} P_{2m}(1-2\tau v^2)\,dv = \frac{w_0}{(2\ell+1)\sqrt{\tau}} = \frac{w_0}{\bII}$. For the remaining two pieces of Eq.~\eqref{eq:c1-ext}, applying the unweighted Legendre Sturm--Liouville identity $P_{2m}(1-2\tau v^2) = -\frac{1}{4\tau\lambda}\,\frac{1}{v}\partial_v[v(1-\tau v^2)\partial_v P_{2m}(1-2\tau v^2)]$ via two integrations by parts on $[0,1]$ and $(1, 1/\sqrt{\tau}]$ respectively produces boundary fluxes proportional to $f(v)$ and $g_f(v) := v(1-\tau v^2)\partial_v(f(v)/v)$. At $v = 1$, the interior piece $h_{\mathrm{in}}$ gives $h_{\mathrm{in}}(1) = -1$ and $g_{\mathrm{in}}(v) = -v(2-3v^2)(1-\tau v^2)$ with $g_{\mathrm{in}}(1) = 1-\tau$, while the exterior piece $f_{\mathrm{out}} \equiv -1$ gives $f_{\mathrm{out}}(1) = -1$ and $g_{\mathrm{out}}(v) = (1-\tau v^2)/v$ with $g_{\mathrm{out}}(1) = 1-\tau$. Because $v = 1$ is the upper endpoint of $[0, 1]$ and the lower endpoint of $(1, 1/\sqrt{\tau}]$ (while $1-\tau v^2$ vanishes at $v = 1/\sqrt{\tau}$), \emph{both} $v=1$ boundary terms from $w_0(1-v^2)^2$ cancel identically. What survives from Eq.~\eqref{eq:c1-ext} is:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item the interior bulk term $+\frac{w_0}{4\tau\lambda}\int_0^1 d_{\mathrm{lead}}(v,\tau)\,P_{2m}(1-2\tau v^2)\,dv$ with $d_{\mathrm{lead}}(v,\tau) := -\partial_v g_{\mathrm{in}}(v) = \partial_v[v(2-3v^2)(1-\tau v^2)] = 2 - (9+6\tau)v^2 + 15\tau v^4$; and
+  \item the exterior tail $+\frac{w_0}{4\tau\lambda}\int_1^{1/\sqrt{\tau}}(-\partial_v g_{\mathrm{out}}(v))\,P_{2m}(1-2\tau v^2)\,dv = \frac{w_0}{4\tau\lambda}\int_1^{1/\sqrt{\tau}}(v^{-2} + \tau)\,P_{2m}(1-2\tau v^2)\,dv$. For the undifferentiated Legendre envelope, note that $u_0(\theta) := \sin^{1/2}\theta\,P_{2m}(\cos\theta)$ satisfies $u_0''(\theta) + \omega_0^2(\theta)u_0(\theta) = 0$ with $\omega_0^2(\theta) = (2m+\frac{1}{2})^2 + \frac{1}{4\sin^2\theta}$ decreasing on $(0, \pi/2]$, so the Sonin--P\'olya energy $E_0(\theta) := u_0(\theta)^2 + u_0'(\theta)^2/\omega_0^2(\theta)$ is non-decreasing on $(0, \pi/2]$ and hence $(1-z^2)^{1/4}|P_{2m}(z)| = |u_0(\theta)| \le \sqrt{E_0(\pi/2)} = |P_{2m}(0)| < \sqrt{C_0/(2\ell+1)}$ with $C_0 = \frac{4}{3}$ by the all-$m$ Wallis bound (cf.\ Bernstein's classical inequality $(1-z^2)^{1/4}|P_n(z)| < \sqrt{2/(\pi n)}$~\cite[Thm.~7.3.3]{Szego75}). Substituting $(1-z^2)^{1/4} = \sqrt{2}\,\tau^{1/4}\sqrt{v}(1-\tau v^2)^{1/4}$ yields $|P_{2m}(1-2\tau v^2)| < \sqrt{C_0/2}\,\bII^{-1/2} v^{-1/2}(1-\tau v^2)^{-1/4}$ ($\sqrt{C_0/2} = \sqrt{2/3} < \frac{41}{50}$, \code{AnalyticCore4D.sqrt\_C0\_half\_upper}). Setting $s = \tau v^2 \in [\tau, 1]$ and $t := (2\tau)^{3/4} \in (0, 1]$ and splitting at $s = \frac{1}{2}$ bounds the exterior integral uniformly over $\tau \in (0, \tfrac{1}{2}]$:
+  \begin{equation}
+    \int_1^{1/\sqrt{\tau}}\frac{v^{-2} + \tau}{\sqrt{v}\,(1-\tau v^2)^{1/4}}\,dv
+    \;=\; \frac{\tau^{3/4}}{2}\int_\tau^1 \frac{s^{-7/4} + s^{-3/4}}{(1-s)^{1/4}}\,ds
+    \;\le\; 2^{1/4}\!\left(\tfrac{2}{3} + \tfrac{4}{3}t - t^{4/3}\right)
+    \;\le\; 2^{1/4},
+    \label{eq:ext-tail-bound}
+  \end{equation}
+  since $\frac{d}{dt}(\frac{2}{3} + \frac{4}{3}t - t^{4/3}) = \frac{4}{3}(1 - t^{1/3}) \ge 0$ on $[0, 1]$. Dividing by $4\tau\lambda = \mathrm{fac}_\lambda(\ell)\bII^2$ absorbs $1/\mathrm{fac}_\lambda(\ell_{\mathrm{II}})$ directly into $K_{\mathrm{rem1}}^{(0)} = \frac{7}{4}$ because $2^{1/4}/\mathrm{fac}_\lambda(64) \approx 1.1893 < \frac{7}{4}$.
+\end{enumerate}
+
+Applying the same second unweighted Sturm--Liouville integration by parts in $v$ to $\widetilde{R}_1(v,\tau) = v\, Q_1(v,\tau)$ on $[0, 1]$ produces two non-vanishing endpoint terms at $v = 1$ (since $g''(1) \neq 0$) and a bulk operator $-\partial_v[v(1-\tau v^2)\partial_v Q_1(v,\tau)] = -(1-3\tau v^2)\partial_v Q_1 - v(1-\tau v^2)\partial_v^2 Q_1$, which combines with $w_0 d_{\mathrm{lead}}(v,\tau)$ inside a single integral. To evaluate $Q_1(v,\tau) = w_0[\alpha(\tau)\partial_v u - (1-v^2)^2]/v + \alpha(\tau)\sqrt{r(v,\tau)}\,U_1(u,x)\,\partial_v u$ in interval arithmetic without $0/0$ blow-up at $v = 0$, we set $y := \tau v^2$, $z := 1 - 2y$, and $s_D := \sqrt{(1-y)(1-y+y^2)^3}$ so that $\alpha(\tau)\partial_v u - 1 = (z - s_D)/s_D = (z^2 - s_D^2)/(s_D(z+s_D))$ with the exact rationalized cancellation identity
+\begin{equation}
+  z^2 - s_D^2 \;=\; y^2\bigl(-5 + 13y - 13y^2 + 9y^3 - 4y^4 + y^5\bigr),
+  \label{eq:pieceA-cancel}
+\end{equation}
+which cancels the factor $1/v$ explicitly ($y^2/v = \tau^2 v^3$) and leaves $Q_1$ smooth across $v \in [0, 1]$. The boundary and combined bulk norms are therefore controlled by
+\begin{align}
+  C_{\mathrm{bdry1}} &\;:=\; \sup_{\tau \in [0,\frac{1}{2}]} \frac{(1-\tau)^{1/4}\,\bigl|\widetilde{R}_1(1, \tau)\bigr|}{w_0}, \qquad
+  C_{\mathrm{bdry2}} \;:=\; \sup_{\tau \in [0,\frac{1}{2}]} \frac{(1-\tau)^{3/4}\,\bigl|\partial_v \widetilde{R}_1(1,\tau) - \widetilde{R}_1(1,\tau)\bigr|}{w_0}, \nonumber\\
+  C_{\mathrm{bulk}} &\;:=\; \sup_{\tau \in [0,\frac{1}{2}]} \frac{1}{w_0}\int_0^1 \frac{\bigl|-(1-3\tau v^2)\partial_v Q_1(v,\tau) - v(1-\tau v^2)\partial_v^2 Q_1(v,\tau) + w_0(2 - (9+6\tau)v^2 + 15\tau v^4)\bigr|}{(1 - \tau v^2)^{1/4}\sqrt{v}}\,dv.
+  \label{eq:stu-C-defs}
+\end{align}
+
+To certify rigorous rational upper bounds on $(C_{\mathrm{bdry1}}, C_{\mathrm{bdry2}}, C_{\mathrm{bulk}})$ uniformly over $(\tau, v) \in [0, \tfrac{1}{2}] \times [0, 1]$ with zero floating-point arithmetic, both the builder and \code{verify.py} use exact fixed-point integer interval arithmetic at scale $S_{\mathrm{IV}} = 10^{12}$ (rounding outward via integer floor/ceiling division and \code{math.isqrt}). Each of the $n_\tau = 64$ slices in $\tau$ pre-shifts the exact \code{Fraction} bivariate polynomials $W_1, U_1$ (degrees $18, 17$ in $u$ and $4$ in $x$) to $x_{\mathrm{mid}} + \delta x$, and each of the $n_v = 256$ subintervals in $\sqrt{v}$ evaluates second-order automatic derivative jets (\code{Jet2}) shifted around $u_{\mathrm{mid}}$. Here \emph{two distinct} rational envelopes happen to share the numerical bound $\frac{41}{50}$:
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item The $O(\bII^{-1/2})$ boundary term $C_{1/2}$ bounds $(1-z^2)^{3/4}|P_{2m}'(1-2\tau)|$ at $v=1$ using Theorem~\ref{thm:sonin-polya} Eq.~\eqref{eq:sp-v1} (valid for $\bII \ge b_0 \ge 20$), giving the factor $\frac{41}{50}$ in $C_{1/2}$;
+  \item The $O(\bII^{-3/2})$ boundary and bulk terms in $C_{3/2}$ instead apply the undifferentiated Legendre envelope $(1-z^2)^{1/4}|P_{2m}(z)| < \sqrt{C_0/(2\ell+1)}$ with $C_0 = \frac{4}{3}$, where $\frac{2}{3} < (\frac{41}{50})^2$ (\code{AnalyticCore4D.sqrt\_C0\_half\_upper}), giving the factor $\frac{41}{50}$ in $C_{3/2}$:
+\end{itemize}
+\begin{equation}
+  C_{1/2} \;=\; \frac{41}{50}\cdot\frac{C_{\mathrm{bdry1}}}{\mathrm{fac}_\lambda(\ell_{\mathrm{II}})} \;\approx\; 6.4911,
+  \qquad
+  C_{3/2} \;=\; \frac{41}{50}\!\left(\frac{7}{4} + \frac{C_{\mathrm{bdry2}} + C_{\mathrm{bulk}}}{\mathrm{fac}_\lambda(\ell_{\mathrm{II}})}\right) \;\approx\; 365.263,
+\end{equation}
+with $\mathrm{fac}_\lambda(64) = 1 - 129^{-2}$, certifying $\delta_{\mathrm{II}} = 1 - C_{1/2}/\sqrt{109} - C_{3/2}/109^{3/2} \approx 0.0573 \ge \frac{1}{20}$ and hence, via Eq.~\eqref{eq:stu-prefactor}, $P_{\ell,0}^{\psi_\phi}(x) \ge \frac{w_0\delta_{\mathrm{II}}}{\alpha^3 \mathrm{fac}_\lambda(\ell)\bII^3} \ge \frac{c_{\mathrm{II}}}{\beff^3}$ for all even $\ell \ge 64$ and $\bII \ge 109$.
+
+\subsection{Self-Contained Fixed-\texorpdfstring{$t$}{t} Helicity-\texorpdfstring{$\bhel \in \{0, 4, 8\}$}{beta in {0,4,8}} Region~II Derivation and Regions~I/III Proposition}
+
+For the five fixed-$t$ certificates of Theorem~\ref{thm:frs-all} ($g(u) = (1-u)^4 \sum a_k u^k$, $x_{\max} = \frac{1}{10}$), both $u=1$ boundary terms vanish identically ($C_{\mathrm{bdry1}} = C_{\mathrm{bdry2}} = 0$). Writing $Q(u, x) := 1 - xu^2$ and $\Lambda_J := (J-h)(J+h+1)$ with $\mathrm{fac}_\Lambda(J) := 4\Lambda_J/(2J+1)^2 = 1 - (\bhel+1)^2/(2J+1)^2$, each Sturm--Liouville step (two integrations by parts using $\mathcal{L}_{\bhel}[P_{J-h}^{(0,\bhel)}(1-2xu^2)] = -4x\Lambda_J P_{J-h}^{(0,\bhel)}(1-2xu^2)$) applies the unweighted Jacobi step operator
+\begin{equation}
+  \mathcal{T}_{\bhel}[F](u, x) \;:=\; -\partial_u\!\left[u\, Q(u, x)\,\partial_u\!\left(\frac{F(u, x)}{u}\right) + 2\bhel\, x u\, F(u, x)\right],
+  \label{eq:frs-Tbeta}
+\end{equation}
+mapping $W(u,x) = g(u)/(1-xu^2/2)^{p_H}$ to $W_1(u,x) := \mathcal{T}_{\bhel}[W](u,x)$ with $x$-independent intercept $W_1(0,x) \equiv w_0$. Splitting $W_1(u,x) = w_0(1-u^2)^2 Q(u,x)^{\bhel} + R_1(u,x)$ and applying the analogous $C^1$-extension on $[0, 1/\sqrt{x}]$ together with a second application of $\mathcal{T}_{\bhel}$ relies on three self-contained derivations (shared with Part~I~\cite{WhetstonePartI} and re-verified in \code{AnalyticCore4D} and \code{AnalyticCoreEM4D} for $J \ge 48$, $x \le \frac{1}{10}$):
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item \emph{Rodrigues leading-integral monotonicity:} By Rodrigues's formula,
+  \begin{equation}
+    r_{J,2h} \;:=\; (2J+1)\int_0^1 (1-y^2)^{2h} P_{J-h}^{(0,2h)}(1-2y^2)\,dy
+    \;=\; \frac{2J+1}{2}\,\frac{\Gamma(J+h+1)\,\Gamma(J-h+\tfrac{1}{2})}{\Gamma(J-h+1)\,\Gamma(J+h+\tfrac{3}{2})}
+    \;\xrightarrow{J\to\infty}\; 1,
+  \end{equation}
+  with step ratio $\frac{r_{J+1,2h}}{r_{J,2h}} = \frac{(2J+3)(2J+1-2h)(J+h+1)}{(2J+1)(J-h+1)(2J+2h+3)} \le 1$, proving $r_{J,0} \equiv 1$ and $r_{J,\bhel} > 1$ for all $J \ge h$ when $\bhel \in \{4, 8\}$ (exact denominator-minus-numerator differences $20$ and $72$ proved in \code{rodrigues\_beta4\_strict\_lt} and \code{rodrigues\_beta8\_monotone\_ratio}).
+  \item \emph{Uniform Sonin--P\'olya bump envelopes on the positive-potential domain:} The normal-form function $u_{\bhel}(\theta) := \sin^{1/2}(\theta/2)\,\cos^{\bhel+1/2}(\theta/2)$ times $P_{J-h}^{(0,\bhel)}(\cos\theta)$ satisfies $u_{\bhel}''(\theta) + \omega_{\bhel}^2(\theta)\,u_{\bhel}(\theta) = 0$ with $\int_0^\pi u_{\bhel}(\theta)^2\,d\theta = (2J+1)^{-1}$ and potential
+  \begin{equation}
+    \omega_{\bhel}^2(\theta) \;:=\; \frac{(2J+1)^2}{4} + \frac{1}{16\sin^2(\theta/2)} - \frac{4\bhel^2-1}{16\cos^2(\theta/2)}.
+  \end{equation}
+  For $\bhel = 0$, the global Wallis bound gives $C_0 = \frac{4}{3}$. For $\bhel \in \{4, 8\}$, differentiation gives
+  \begin{equation}
+    (\omega_{\bhel}^2)'(\theta) \;=\; -\frac{\cos(\theta/2)}{16\sin^3(\theta/2)} - \frac{(4\bhel^2-1)\sin(\theta/2)}{16\cos^3(\theta/2)} \;<\; 0 \quad (\theta \in (0, \pi)).
+  \end{equation}
+  Although $\omega_{\bhel}^2(\theta)$ turns negative near $\theta = \pi$, restricting to $\theta \in (0, \frac{5}{2}]$ where $\cos(\theta/2) \ge \cos(\frac{5}{4}) > \frac{3}{10}$ ensures $\omega_{\bhel}^2(\theta) \ge \frac{97^2}{4} - \frac{4\bhel^2-1}{16(3/10)^2} > 2307 > 0$ ($\bhel = 4$) and $> 2174 > 0$ ($\bhel = 8$) for every $J \ge 48$ ($2J+1 \ge 97$). Hence the Sonin--P\'olya energy $E_{\bhel}(\theta) := u_{\bhel}(\theta)^2 + u_{\bhel}'(\theta)^2/\omega_{\bhel}^2(\theta)$ is well-defined and non-decreasing ($E_{\bhel}'(\theta) = -(\omega_{\bhel}^2)'(\theta) u_{\bhel}'(\theta)^2/\omega_{\bhel}^4(\theta) \ge 0$) on the entire positive-potential interval $(0, \frac{5}{2}]$. On $[1, \frac{5}{2}]$, $\sin(\varphi/2) \ge \sin(\frac{1}{2}) > \frac{9}{20}$ and $\cos(\varphi/2) > \frac{3}{10}$ give the elementary rational derivative envelopes
+  \begin{align}
+    \bigl|(\omega_{\bhel}^2)'(\varphi)\bigr| &\;\le\; \frac{1}{16(9/20)^3} + \frac{4\bhel^2-1}{16(3/10)^3} \;<\; \begin{cases} 160 & (\bhel=4),\\ 597 & (\bhel=8),\end{cases} \nonumber\\
+    \bigl|(\omega_{\bhel}^2)''(\varphi)\bigr| &\;\le\; \frac{3(4\bhel^2-1)}{32(3/10)^4} \;<\; \begin{cases} 800 & (\bhel=4),\\ 2987 & (\bhel=8).\end{cases}
+  \end{align}
+  Here the exact second derivative is $(\omega_{\bhel}^2)''(\varphi) = \frac{1+2\cos^2(\varphi/2)}{32\sin^4(\varphi/2)} - \frac{4\bhel^2-1}{32}\frac{1+2\sin^2(\varphi/2)}{\cos^4(\varphi/2)}$; because the two terms have opposite signs and the negative term strictly dominates across $[1, \frac{5}{2}]$ for $\bhel \in \{4, 8\}$ (at $\varphi = 1$, $+1.503 - 4.845 < 0$ for $\bhel = 4$ and $+1.503 - 19.611 < 0$ for $\bhel = 8$, with the first term decreasing and the second increasing in magnitude on $[1, \frac{5}{2}]$), dropping the positive first term yields the valid upper envelope above. Averaging $E_{\bhel}(\theta) \le E_{\bhel}(\varphi)$ ($\theta \in (0, 1]$) against the $C^1$ polynomial bump $\eta(\varphi) = (\varphi-1)^2(\frac{5}{2}-\varphi)^2$ on $[1, \frac{5}{2}]$ ($\int_1^{5/2}\eta\,d\varphi = \frac{81}{320}$, $\max\eta = \frac{81}{256}$, $\max|\eta'| \le 1$, $\max|\eta''| = \frac{9}{2}$) and integrating $(u_{\bhel}')^2 = -u_{\bhel} u_{\bhel}'' + \frac{1}{2}(u_{\bhel}^2)''$ by parts twice yields
+  \begin{equation}
+    (2J+1)\sin\theta\,\cos^{2\bhel}(\tfrac{\theta}{2})\bigl[P_{J-h}^{(0,\bhel)}(\cos\theta)\bigr]^2
+    \;\le\; 2(2J+1)\,E_{\bhel}(\theta)
+    \;\le\; \frac{640}{81}\!\left(\frac{81}{128} + \frac{1}{2}\max_{[1,5/2]}\Bigl|\Bigl(\frac{\eta}{\omega_{\bhel}^2}\Bigr)''\Bigr|\right)
+    \;\le\; C_{\bhel}^{\mathrm{ub}},
+  \end{equation}
+  where expanding $|(\eta/\omega_{\bhel}^2)''| \le |\eta''|/\omega^2 + 2|\eta'||(\omega^2)'|/\omega^4 + \eta|(\omega^2)''|/\omega^4 + 2\eta((\omega^2)')^2/\omega^6$ in exact rational arithmetic proves $C_4^{\mathrm{ub}} = 5 + \frac{4}{405} < \frac{128}{25} =: C_4$ (\code{beta4\_bump\_C4\_exact\_ok}) and $C_8^{\mathrm{ub}} = 5 + \frac{16}{405} < 6 =: C_8$ (\code{beta8\_bump\_C8\_exact\_ok}) across $\theta \le 1$, giving rational envelopes $c_{\mathrm{env}}^{(\bhel)} = (\frac{41}{50}, \frac{8}{5}, \frac{87}{50}) \ge \sqrt{C_{\bhel}/2}$ (strictly exceeding $\sqrt{C_{\bhel}^{\mathrm{ub}}/2}$ in every channel).
+  \item \emph{Explicit exterior flux and split-domain Cauchy--Schwarz tail closure:} Applying $\mathcal{T}_{\bhel}$ in Eq.~\eqref{eq:frs-Tbeta} to the exterior $C^1$-extension tail $F_{\mathrm{out}}(u,x) = -Q(u,x)^{\bhel}$ on $(1, 1/\sqrt{x}]$ yields the exact exterior flux
+  \begin{equation}
+    \mathcal{T}_{\bhel}\bigl[-Q^{\bhel}\bigr](u, x) \;=\; Q(u, x)^{\bhel}\,u^{-2}\bigl(1 + (2\bhel + 1) x u^2\bigr).
+    \label{eq:frs-ext-flux}
+  \end{equation}
+  For $\bhel = 0$, the classical integral bound $\int_1^{1/\sqrt{x}} u^{-5/2}(1+xu^2)(1-xu^2)^{-1/4}\,du \le \frac{4}{3}$ (obtained by setting $w = 1/u \in [\sqrt{x}, 1]$ and bounding $(w^2+x)/w \le 2w$) combines with the Lean-checked rational chain $\frac{4}{3} < \frac{7}{4} < \frac{21}{10}$ (\code{beta0\_rem1\_universal\_lt\_bounds}) to give $K_{\mathrm{rem1}}^{(0)} = \frac{7}{4}$. For $\bhel \in \{4, 8\}$ and $x \le \frac{1}{10}$ ($a := \sqrt{x}$), split $[1, 1/a]$ at $u_* = \gamma_{\bhel}/a > 1$ with $\gamma_4 = \frac{10}{21}$ ($\theta_* = 2\arcsin(\frac{10}{21}) < 1$) and $\gamma_8 = \frac{1}{3}$ ($\theta_* = 2\arcsin(\frac{1}{3}) < 1$). On the inner subinterval $[1, u_*]$, $\theta \le \theta_* < 1$, so the bump envelope $c_{\mathrm{env}}^{(\bhel)}((2J+1)a u)^{-1/2}(1-xu^2)^{-(\bhel/2+1/4)}$ combined with the Lean-proved polynomial envelopes $(1-y)^{7/4}(1+9y) \le 2$ (\code{beta4\_rem1\_poly\_envelope\_q0..q3}) and $(1-y)^{15/4}(1+17y) \le 2$ (\code{beta8\_rem1\_poly\_envelope}, where $y = x u^2$) gives $\int_1^{u_*} \le c_{\mathrm{env}}^{(\bhel)}((2J+1)a)^{-1/2} \cdot \frac{4}{3}(1 - (a/\gamma_{\bhel})^{3/2})$. On the outer subinterval $[u_*, 1/a]$, exact Wigner $L^2$ orthogonality $\int_0^{1/a} u\,Q^{\bhel}\,[P_{J-h}^{(0,\bhel)}(1-2xu^2)]^2\,du = \frac{1}{2(2J+1)a^2}$ together with Cauchy--Schwarz and $Q^{\bhel/2}(1+(2\bhel+1)y) \le Q^{\bhel/2-1/4}(1+(2\bhel+1)y) \le 2$ bounds the outer piece by
+  \begin{equation}
+    2\left(\frac{1}{2(2J+1)a^2}\right)^{\!1/2}\!\left(\int_{u_*}^\infty u^{-5}\,du\right)^{\!1/2} \;=\; \frac{a}{\sqrt{2(2J+1)}\,\gamma_{\bhel}^2},
+  \end{equation}
+  which is strictly dominated by the excised inner margin $\frac{4}{3}c_{\mathrm{env}}^{(\bhel)}((2J+1)a)^{-1/2}(a/\gamma_{\bhel})^{3/2}$ (\code{beta4\_split\_domain\_tail\_ok} and \code{beta8\_split\_domain\_tail\_ok}), closing $K_{\mathrm{rem1}}^{(4)} = K_{\mathrm{rem1}}^{(8)} = \frac{4}{3}$ globally on $[1, 1/\sqrt{x}]$.
+\end{enumerate}
+Since $r_{J,\bhel} \ge 1$, $\mathrm{fac}_\Lambda(J) \in [\mathrm{fac}_\Lambda(J_0), 1)$, and every certificate satisfies $\delta_{\mathrm{II}} = 1 - C_{\mathrm{tot}}^{(\bhel)}/b_0^{3/2} \ge \frac{1}{20} > 0$ (so dropping the extra factor $1/\mathrm{fac}_\Lambda(J) > 1$ outside the positive bracket is strictly conservative), this yields the one-sided all-spin lower bound
+\begin{equation}
+  \Psi_J^{(h)}(x) \;\ge\; \frac{w_0}{\mathrm{fac}_\Lambda(J)\,\beff^3}\!\left(1 - \frac{C_{\mathrm{tot}}^{(\bhel)}}{\beff^{3/2}}\right)
+  \;\ge\; \frac{w_0}{\beff^3}\!\left(1 - \frac{C_{\mathrm{tot}}^{(\bhel)}}{\beff^{3/2}}\right),
+  \qquad
+  C_{\mathrm{tot}}^{(\bhel)} \;=\; \frac{c_{\mathrm{env}}^{(\bhel)}\bigl(K_{\mathrm{rem1}}^{(\bhel)} + M_{\mathrm{bulk}}^{(\bhel)}\bigr)}{\mathrm{fac}_\Lambda(J_0)},
+  \label{eq:frs-reg2-lb}
+\end{equation}
+for all $J \ge J_0$ ($J_0 \ge 48$ whenever $\bhel \in \{4, 8\}$) and $\beff = (2J+1)\sqrt{x} \ge b_0$, where $w_0 = W_1(0,x)$ and the continuum bulk norm is defined explicitly by
+\begin{equation}
+  M_{\mathrm{bulk}}^{(\bhel)} \;:=\;
+  \sup_{x \in [0, x_{\max}]} \frac{1}{w_0}\int_0^1
+  \frac{\Bigl|\mathcal{T}_{\bhel}[R_1](u, x) + w_0\,\partial_u\!\bigl[u(2 - 3u^2)\,Q(u, x)^{\bhel + 1}\bigr]\Bigr|}
+       {\sqrt{u}\;Q(u, x)^{\bhel/2 + 1/4}}\,du.
+  \label{eq:Mbulk-def}
+\end{equation}
+
+\begin{lemma}[Exact denominator-cleared bivariate Bernstein upper bound on $M_{\mathrm{bulk}}^{(\bhel)}$]
+\label{lem:mbulk-bernstein}
+Let $H(u,x) := 1 - \frac{1}{2}x u^2$ and $Q(u,x) := 1 - x u^2$. For any rational weight $F(u,x) = F_{\mathrm{num}}(u,x)/H(u,x)^p$ satisfying $F_{\mathrm{num}}(0, x) \equiv 0$ (so that $u$ divides $F_{\mathrm{num}}$ in $\Q[u,x]$, as enforced explicitly by \code{poly2\_div\_u} in \code{verify.py}), applying the Sturm--Liouville operator Eq.~\eqref{eq:frs-Tbeta} yields $\mathcal{T}_{\bhel}[F] = G_{\mathrm{num}}/H^{p+2}$ with exact polynomial numerator $G_{\mathrm{num}} \in \Q[u,x]$. Both applications here satisfy this divisibility hypothesis because $W(0, x) = g(0) = 0$ and $R_1(0, x) = W_1(0, x) - w_0 = 0$. Consequently, writing $p_2 := p_H + 4$, the combined bulk numerator
+\begin{equation}
+  N_2^{(\bhel)}(u,x) \;:=\; H(u,x)^{p_2}\Bigl(\mathcal{T}_{\bhel}[R_1](u,x) + w_0\,\partial_u\!\bigl[u(2-3u^2)Q(u,x)^{\bhel+1}\bigr]\Bigr) \;\in\; \Q[u,x]
+\end{equation}
+is an exact bivariate rational polynomial (computed verbatim in \code{verify.exact\_frs\_ibp}). Partitioning $[0, x_{\max}]$ into $4$ uniform slices $[x_a, x_b]$ and $[0, 1]$ in $y = \sqrt{u}$ ($du/\sqrt{u} = 2\,dy$) into $32$ uniform subintervals $[y_j, y_{j+1}]$ ($u_0 = y_j^2$, $u_1 = y_{j+1}^2$), let $M_{i,j}$ be the maximum absolute value of the exact 2D Bernstein basis coefficients of $N_2^{(\bhel)}$ on $[u_0, u_1]\times[x_a, x_b]$, and let $q_{\mathrm{lo}} \in \Q_{>0}$ satisfy $q_{\mathrm{lo}}^4 \le 1 - x_b u_1^2$. Since $H(u,x) \ge H_{\mathrm{lo}} := 1 - \frac{1}{2}x_b u_1^2 > 0$ and $Q(u,x) \ge 1 - x_b u_1^2 > 0$ on $[u_0, u_1]\times[x_a, x_b]$, the Bernstein convex-hull property gives $|N_2^{(\bhel)}(u,x)| \le M_{i,j}$ pointwise on the rectangle and therefore
+\begin{equation}
+  M_{\mathrm{bulk}}^{(\bhel)} \;\le\; \max_{0 \le i < 4}\;\frac{1}{w_0}\sum_{j=0}^{31} \frac{2}{32}\,\frac{M_{i,j}}{H_{\mathrm{lo}}^{p_2}\,(1 - x_b u_1^2)^{\bhel/2}\,q_{\mathrm{lo}}},
+  \label{eq:Mbulk-bernstein-ub}
+\end{equation}
+whose right-hand side is evaluated in exact \code{Fraction} arithmetic by \code{verify.py} (and matched identically against the stored \code{max\_slice} field of each fixed-$t$ JSON certificate).
+\end{lemma}
+
+\begin{proof}
+Because every bivariate Bernstein basis polynomial $B_{r, d_u}(\frac{u-u_0}{u_1-u_0})B_{s, d_x}(\frac{x-x_a}{x_b-x_a})$ is nonnegative and sums to $1$ on $[u_0, u_1]\times[x_a, x_b]$, $|N_2^{(\bhel)}(u,x)| \le \max_{r,s}|c_{r,s}| = M_{i,j}$ throughout the rectangle. Substituting $u = y^2$ turns $\int_{u_0}^{u_1} du/\sqrt{u} = 2(y_{j+1}-y_j) = \frac{2}{32}$, while $H(u,x)^{-p_2}Q(u,x)^{-(\bhel/2+1/4)} \le H_{\mathrm{lo}}^{-p_2}(1-x_b u_1^2)^{-\bhel/2} q_{\mathrm{lo}}^{-1}$ by monotonicity of $H$ and $Q$ in $(u,x)$ and $q_{\mathrm{lo}}^4 \le 1 - x_b u_1^2$. Summing over $j = 0, \dots, 31$ and maximizing over the four slices $i = 0, \dots, 3$ yields Eq.~\eqref{eq:Mbulk-bernstein-ub}.
+\end{proof}
+
+To complete the self-contained analytical bridge for Theorem~\ref{thm:frs-all}, we also record the exact fixed-$t$ Region~I and Region~III series representations verified in \code{verify.py}:
+
+\begin{proposition}[Fixed-$t$ Regions~I and~III Jacobi-series and product-error bounds]
+\label{prop:frs-reg13}
+Let $x \in (0, x_{\max}]$ ($x_{\max} \le \frac{1}{10}$), $h \in \{0, 2, 4\}$, $\bhel = 2h$, $p_H \in \{1, 3\}$, and $J \ge h$, and write $H(z) := (1 - z/2)^{-p_H} = \sum_{m=0}^{M-1} \binom{m+p_H-1}{p_H-1}2^{-m} z^m + R_{H,M}(z)$ with $z = x u^2 \in [0, x_{\mathrm{ub}}]$.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item \emph{Region~I ($J < J_0$, $M = M_H = 8$, $x_{\mathrm{ub}} = x_{\max} = \frac{1}{10}$):} Since $|d_{h,h}^J(\theta)| \le 1$, we have $|P_{J-h}^{(0,2h)}(1-2z)| = (1-z)^{-h}|d_{h,h}^J(\theta)| \le (1-x_{\mathrm{ub}})^{-h} = (\frac{10}{9})^h$ and $0 \le R_{H,M_H}(z) \le r_{H,M_H}$, where $r_{H,M_H} := \binom{M_H+p_H-1}{p_H-1}(x_{\mathrm{ub}}/2)^{M_H}(1 - x_{\mathrm{ub}}/2)^{-p_H}$. Expanding $P_{J-h}^{(0,\bhel)}(1-2z) = \sum_{k=0}^{J-h} y_{J,\bhel,k} z^k$ exactly in $\Q[z]$ gives
+  \begin{equation}
+    \Psi_J^{(h)}(x) \;\ge\; \sum_{k=0}^{J-h}\sum_{m=0}^{M_H-1} y_{J,\bhel,k}\binom{m+p_H-1}{p_H-1}2^{-m}\!\left(\int_0^1 u^{2(k+m)}g(u)\,du\right)x^{k+m} - r_{H,M_H}\!\left(\frac{10}{9}\right)^{\!h}\!\int_0^1 |g(u)|\,du,
+  \end{equation}
+  which is certified piecewise on $[0, x_{\max}]$ by 1D scaled Bernstein.
+  \item \emph{Region~III ($J \ge J_0$, $X := \beff^2 = (2J+1)^2 x \in [0, b_0^2]$, $\sigma := (2J+1)^{-2} \in (0, (2J_0+1)^{-2}]$):} Setting $x_{\mathrm{III}} := \min(x_{\max}, b_0^2/(2J_0+1)^2)$, the exact Jacobi hypergeometric series reads
+  \begin{equation}
+    P_{J-h}^{(0,\bhel)}(1 - 2 X \sigma u^2) \;=\; \sum_{k=0}^{J-h} \frac{(-1)^k}{4^k (k!)^2}\, q_k^{(\bhel)}(\sigma)\, X^k u^{2k},
+    \qquad
+    q_k^{(\bhel)}(\sigma) \;:=\; \prod_{j=0}^{k-1}\bigl(1 - (2j + 1 + \bhel)^2\sigma\bigr).
+  \end{equation}
+  Whenever $J_0 \ge K_{\mathrm{tr}} + h$ and $b_0^2 < 4(K_{\mathrm{tr}}+1)^2$, the tail $k \ge K_{\mathrm{tr}}$ is alternating and bounded in magnitude by its $k = K_{\mathrm{tr}}$ term; combining it with the $M_{H3} = 5$ truncation of $H(X\sigma u^2)$ yields
+  \begin{equation}
+    \varepsilon_{\mathrm{III}} \;=\; \frac{(b_0^2/4)^{K_{\mathrm{tr}}}}{(K_{\mathrm{tr}}!)^2(1 - x_{\mathrm{III}}/2)^{p_H}}\int_0^1 u^{2K_{\mathrm{tr}}}|g(u)|\,du
+    \;+\; r_{H,M_{H3}}(x_{\mathrm{III}})\,(1 - x_{\mathrm{III}})^{-h}\int_0^1 |g(u)|\,du,
+  \end{equation}
+  so subtracting $\varepsilon_{\mathrm{III}}$ from the exact bivariate polynomial in $(X, \sigma)$ yields a conservative lower bound certified across $[0, b_0^2]\times[0, (2J_0+1)^{-2}]$ by 2D scaled Bernstein boxes.
+\end{enumerate}
+\end{proposition}
+
+\section{Lean 4 Algebraic Certificate Library and Verification Receipts}
+\label{app:lean}
+
+The standalone zero-dependency Lean~\texttt{v4.36.0} algebraic certificate library \code{EftGrav4DStripped1Loop} comprises $28$ Lean source files ($8{,}198$ LOC total: $5{,}060$ LOC new Part~II modules across $24$ files plus $3{,}138$ LOC shared Part~I algebraic/analytic core across $4$ files; Table~\ref{tab:lean-arch}). Every module compiles cleanly with \code{lake build} ($58$ jobs, $0$ errors, $0$ warnings), and \code{AxiomAudit.lean} inspects all $50$ headline theorems together with all $1{,}096$ public declarations via \code{Lean.collectAxioms}, confirming $0$ \code{sorryAx}, $0$ \code{native\_decide}, and strictly standard axioms \code{[propext, Classical.choice, Quot.sound]}.
+
+\begin{table}[t]
+\centering
+\caption{Module architecture of the standalone zero-dependency Lean~\texttt{v4.36.0} algebraic certificate library \code{EftGrav4DStripped1Loop} ($28$ source files, $8{,}198$ LOC, $58$ \code{lake build} jobs, $50$ audited headline theorems, $1{,}096$ public declarations, strictly standard axioms).}
+\label{tab:lean-arch}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{10.6cm}@{}}
+\toprule
+Module(s) & Formalized Content \\
+\midrule
+\code{Kernel.lean}, \code{AlgebraicTools.lean} & Exact rational \code{Q}, \code{OrderedCommRing} interface, 1D/2D integer-scaled Bernstein nonnegativity checkers and ring-level soundness proofs (\code{checkScaledBernstein1D\_sound}, \code{checkScaledBernstein2D\_sound}), and denominator-guarded linked \code{Reg3BoxCert} / \code{checkReg3DomainTiling} records. \\
+\code{AnalyticCore4D.lean}, \code{AnalyticCoreEM4D.lean} & All-$m$ Wallis bound (\code{wallis\_even\_lt\_four\_thirds\_all}), rational bounds $\sqrt{C_0/2} < \frac{41}{50}$ and $\frac{4}{3} < \frac{7}{4} < \frac{21}{10}$, Rodrigues monotonicity (\code{rodrigues\_beta4\_strict\_lt}, \code{rodrigues\_beta8\_monotone\_ratio}), Sonin--P\'olya bump arithmetic ($C_4 = \frac{128}{25}$, $C_8 = 6$), and shared four-graviton forward-limit bounds~\cite{BKZ21,CLPS22}. \\
+\code{AnalyticCoreSTU.lean} & Zero-$\EIR$ 3-region spin/impact-parameter partitions, exact $\tau \ge x/3$ identity, algebraic halves of Theorem~\ref{thm:sonin-polya}, quadratic Pochhammer step, and \code{zero\_eir\_bound\_of\_dispersion}. \\
+\code{StrippedScalarSTUBase.lean}, \code{StrippedScalarSTUReg1\_0..14.lean}, \code{StrippedScalarSTUReg3.lean}, \code{StrippedScalarSTU.lean} & Exported witnesses for the $stu$-symmetric scalar certificate ($C_\phi = \frac{10{,}651{,}644}{163{,}001} < \frac{657}{10}$, exact $\hat{c}_{3,1}$ elimination, $4{,}681$ Region~I intervals + \code{scSTU\_reg1\_spin\_coverage}, Region~II gate at $b_0 = 109$, $18$ linked \code{Reg3BoxCert} boxes + tiling, and conditional ring rearrangement \code{swampland\_stripped\_scalar\_stu\_exact}). \\
+\code{StrippedScalarFixedT.lean}, \code{StrippedPhoton1Loop.lean}, \code{StrippedGrav4h1Loop.lean} & Exported witnesses for fixed-$t$ scalar $c_2$ ($\zeta_\phi = \frac{1{,}005{,}487}{185{,}624}$), photon $\alpha_2$ ($\zeta_\gamma = \frac{137{,}317}{25{,}126}$), and four-graviton $g_4$ ($\zeta_h = \frac{947{,}455}{169{,}194}$) with \code{*\_reg1\_spin\_coverage}, Region~II gates, linked \code{Reg3BoxCert} domain tilings, and zero-$\EIR$ conditional ring rearrangements. \\
+\code{AxiomAudit.lean}, \code{EftGrav4DStripped1Loop.lean} & Root aggregator and build-time \code{Lean.collectAxioms} gate auditing all $50$ headline theorems and $1{,}096$ public declarations. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Explicit Compositional Interface and Verification Boundary.}
+For each of the four Lean-backed sectors, the headline ring-rearrangement theorem derives its cleared-denominator numerals directly from \code{*CPhiExact} or \code{*ZetaExact} with zero \code{E\_IR} field, illustrated for \code{StrippedScalarSTU}:
+{\small
+\begin{verbatim}
+structure StrippedScalarSTUCompositionalInterface (R : Type) [OCR : OrderedCommRing R] where
+  c20M4 : R
+  gravLoop : R
+  heavySum : R
+  heavy_nonneg : OCR.le OCR.zero heavySum
+  dispersion_ineq :
+    OCR.le heavySum (OCR.add (OCR.mul (ofNatR (R := R) scSTUCPhiExact.den) c20M4)
+                             (OCR.mul (ofNatR (R := R) scSTUCPhiExact.num.toNat) gravLoop))
+\end{verbatim}
+}
+with \code{swampland\_stripped\_scalar\_stu\_exact} concluding $-10{,}651{,}644\,\text{\code{gravLoop}} \le 163{,}001\,\text{\code{c20M4}}$ via \code{zero\_eir\_bound\_of\_dispersion}. As summarized in Table~\ref{tab:trust}, these 3-line conditional ring-rearrangement wrappers consume \code{heavy\_nonneg} as an opaque interface field and do not internally invoke the Bernstein certificate theorems or reconstruct polynomials from $g(u)$ (note also that the frozen Lean doc-comment on \code{gravLoop} in \code{StrippedScalarSTU.lean} predates the explicit $O(G_{\Ecal}\hat{c}_{n,k} M^{2n})$ mixed-remainder bookkeeping of Corollary~\ref{cor:stu-scalar-phys}; the abstract Lean theorem itself is unaffected because \code{gravLoop} is an arbitrary ring element). The polynomial-construction, interval-arithmetic, and synchronization bridge is discharged independently across all six JSON certificates by the stdlib-only verifier \code{python3 -B -O verify.py} (exact integer/\code{Fraction} arithmetic with zero floating-point decision gates, zero bare \code{assert}s, exact Manov floor check, full validation of all stored \code{reg2} fields including \code{max\_slice}, \code{delta\_II}, and \code{c\_II}, exact synchronization of selected exported literal data + pinned 27-file package inventory including \code{AxiomAudit.lean}, and whitespace-normalized structural checks of all four Lean compositional interfaces and headline theorems), backed by $64/64$ rejected fault injections in \code{test\_verify\_negative.py}, an independent 256-node Gauss--Legendre cross-check (\code{cross\_check\_quadrature.py}: Region~III two-sided residuals in $[2.05\times 10^{-11}, 8.15\times 10^{-10}]$, Region~II margins $\min(\text{raw}/\text{floor}) \in [1.42\times, 8.95\times]$), and the optional 80-digit audit script \code{scripts/audit\_bellazzini\_c3.py} for Remark~\ref{rem:bellazzini-c3} and Corollary~\ref{cor:stu-scalar-phys}. Full implementation inventories and reproduction commands are recorded in \code{README.md} and \code{BUILD\_RECEIPT.log}.
+
+\section{Exact Certified Smearing Polynomials and Regional Ledger}
+\label{app:witnesses}
+
+Table~\ref{tab:ledger} records the regional certificate parameters for all six exact-rational certificates in \code{certs/}. The leading exact rational smearing coefficients $a_k$ in $g(u) = (1-u)^p \sum_{k=1}^{N_{\mathrm{deg}}} a_k u^k$ ($p = 2, N_{\mathrm{deg}} = 10$ for $stu$ scalar; $p = 4, N_{\mathrm{deg}} = 6$ for the three base fixed-$t$ sectors; $p = 4, N_{\mathrm{deg}} = 7$ for the two $u^2$-eliminated sectors) are:
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item \textbf{$stu$ Scalar} ($C_\phi = \frac{10{,}651{,}644}{163{,}001}$, $w_0 = \frac{859{,}519{,}269{,}090}{19{,}534{,}528{,}843} \approx 44.000$):
+  $a_1 = \frac{3{,}550{,}548}{163{,}001}$, $a_2 = \frac{2{,}584{,}383}{119{,}843}$, $a_3 = -\frac{5{,}695{,}127}{56{,}061}$, $a_4 = \frac{14{,}387{,}867}{160{,}166}$, $a_5 = -\frac{2{,}774{,}363}{19{,}439}$, $a_6 = \frac{5{,}321{,}207}{159{,}492}$, $a_7 = \frac{3{,}359{,}660}{185{,}849}$, $a_8 = 0$, with $a_9 \approx +3.767921\times 10^{-8}$ and $a_{10} \approx -25.30938836$ uniquely determined in exact $\Q$ (determinant $\frac{1}{23{,}423{,}400}$) by the $2\times 2$ linear moment system $\frac{1}{660}a_9 + \frac{1}{858}a_{10} = 1 - \sum_{k=1}^8 \frac{2a_k}{(k+1)(k+2)(k+3)}$ and $\frac{1}{1092}a_9 + \frac{1}{1365}a_{10} = -\sum_{k=1}^8 \frac{2a_k}{(k+3)(k+4)(k+5)}$ (full exact fractions in \code{certs/cert\_stripped\_scalar\_stu.json}).
+  \item \textbf{Fixed-$t$ Scalar $c_2$} ($\zeta_\phi = \frac{1{,}005{,}487}{185{,}624}$): $a_1 = \frac{1{,}005{,}487}{92{,}812}$, $a_2 = \frac{1{,}710{,}319}{51{,}308}$, $a_3 = \frac{4{,}277{,}736}{77{,}513}$, $a_4 = 0$, $a_5 = \frac{14{,}351{,}437}{91{,}624}$, $a_6 = \frac{180{,}814{,}892{,}005}{12{,}682{,}482{,}702{,}389{,}506{,}032}$.
+  \item \textbf{Fixed-$t$ Photon $\alpha_2$} ($\zeta_\gamma = \frac{137{,}317}{25{,}126}$): $a_1 = \frac{137{,}317}{12{,}563}$, $a_2 = \frac{1{,}780{,}271}{52{,}794}$, $a_3 = \frac{1{,}942{,}838}{36{,}563}$, $a_4 = 0$, $a_5 = \frac{6{,}939{,}571}{44{,}156}$, $a_6 = \frac{606{,}066{,}989}{21{,}853{,}117{,}202{,}352{,}984}$.
+  \item \textbf{Fixed-$t$ Graviton $g_4$} ($\zeta_h = \frac{947{,}455}{169{,}194}$): $a_1 = \frac{947{,}455}{84{,}597}$, $a_2 = \frac{2{,}878{,}220}{82{,}711}$, $a_3 = \frac{4{,}283{,}261}{84{,}945}$, $a_4 = 0$, $a_5 = \frac{9{,}219{,}691}{63{,}529}$, $a_6 = -\frac{1{,}170{,}119{,}883{,}823}{50{,}346{,}213{,}176{,}625{,}630{,}180}$.
+  \item \textbf{Fixed-$t$ Photon $\alpha_2$ ($\alpha_3$ eliminated)} ($\zeta_\gamma^{\mathrm{imp}} = \frac{2{,}068{,}593}{145{,}214}$): $a_1 = \frac{2{,}068{,}593}{72{,}607}$, $a_2 = \frac{6{,}822{,}232}{72{,}607}$, $a_3 = 0$, $a_4 = -\frac{21{,}844{,}971}{88{,}433}$, $a_5 = -\frac{28{,}825{,}453}{50{,}564}$, $a_6 = \frac{112{,}972{,}101}{12{,}986{,}564{,}146{,}987{,}360}$, $a_7 = -\frac{43{,}236{,}589}{3{,}246{,}641{,}036{,}746{,}840}$.
+  \item \textbf{Fixed-$t$ Graviton $g_4$ ($g_3^2/\MP^2 + g_5/2$ eliminated)} ($\zeta_h^{\mathrm{imp}} = \frac{1{,}925{,}497}{133{,}022}$): $a_1 = \frac{1{,}925{,}497}{66{,}511}$, $a_2 = \frac{5{,}205{,}113}{54{,}333}$, $a_3 = 0$, $a_4 = -\frac{14{,}213{,}441}{43{,}250}$, $a_5 = -\frac{23{,}427{,}047}{52{,}265}$, $a_6 = -\frac{290{,}047{,}264{,}123}{16{,}337{,}448{,}253{,}905{,}367{,}500}$, $a_7 = \frac{11{,}981{,}085{,}643}{453{,}818{,}007{,}052{,}926{,}875}$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Per-channel regional certificate ledger across all six zero-$\EIR$ certificates. Every fixed-$t$ certificate covers $x = q^2/s \in (0, \frac{1}{10}]$ with $M_H = 8$ (Region~I) and $M_{H3} = 5$ (Region~III); the $stu$ scalar certificate covers $x = M^2/s \in (0, 1]$ with $\ell_{\mathrm{II}} = 64$, $\ell_0 = 580$, and four contiguous Region~III strips ($R = 10$).}
+\label{tab:ledger}
+\scriptsize
+\setlength{\tabcolsep}{4.8pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Certificate & Channel & $\ell_0/J_0$ & Reg.~I ints & $b_0$ & $\delta_{\mathrm{II}}$ & $K_{\mathrm{tr}}$ & $\varepsilon_{\mathrm{III}}$ & Boxes & $\max d_{y,\mathrm{comp}}$ \\
+\midrule
+$stu$ Scalar & $\bhel = 0$ (4 strips) & $580$ & $4{,}681$ & $109$ & $0.0573$ & $46$--$152$ & $\le 7.13\times 10^{-10}$ & $18$ & $6$ \\
+\midrule
+Fixed-$t$ Scalar & $\bhel = 0$ ($p_H=3$) & $60$ & $125$ & $26$ & $0.1061$ & $37$ & $1.75\times 10^{-7}$ & $6$ & $2$ \\
+Fixed-$t$ Photon & $\bhel = 0$ ($p_H=1$) & $66$ & $303$ & $25$ & $0.0902$ & $36$ & $5.21\times 10^{-9}$ & $4$ & $2$ \\
+ & $\bhel = 4$ ($p_H=1$) & & (total) & $40$ & $0.0850$ & $56$ & $2.75\times 10^{-7}$ & $5$ & $6$ \\
+Fixed-$t$ Graviton & $\bhel = 0$ ($p_H=1$) & $72$ & $285$ & $24$ & $0.0887$ & $35$ & $2.07\times 10^{-9}$ & $3$ & $1$ \\
+ & $\bhel = 8$ ($p_H=1$) & & (total) & $43$ & $0.0620$ & $60$ & $2.85\times 10^{-7}$ & $4$ & $6$ \\
+\midrule
+Photon ($\alpha_3$ elim.) & $\bhel = 0$ ($p_H=1$) & $114$ & $670$ & $51$ & $0.0567$ & $71$ & $2.01\times 10^{-8}$ & $5$ & $6$ \\
+ & $\bhel = 4$ ($p_H=1$) & & (total) & $81$ & $0.0625$ & $111$ & $6.84\times 10^{-7}$ & $6$ & $114$ \\
+Graviton ($g_3^2,g_5$ elim.) & $\bhel = 0$ ($p_H=1$) & $124$ & $634$ & $51$ & $0.0631$ & $71$ & $1.07\times 10^{-8}$ & $5$ & $6$ \\
+ & $\bhel = 8$ ($p_H=1$) & & (total) & $86$ & $0.0502$ & $118$ & $8.38\times 10^{-7}$ & $6$ & $121$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Authorship and AI Assistance.}
+Analytical derivations, exact-rational certificate search, the standalone Lean~4 library (\code{EftGrav4DStripped1Loop}), the Python~3 verification suite (\code{verify.py}), and manuscript drafting were produced primarily via AI-assisted mathematical research workflows under human direction and oversight. Independent line-by-line human verification of every analytic step has not been performed; all mathematical claims rest solely on the explicit proofs presented in this manuscript and the independently reproducible Lean~4 and exact-rational certificates in the companion archive (\code{gravity-1loop-4d-zero-eir-v9}).
+
+\begin{thebibliography}{99}\setlength{\itemsep}{2pt}
+
+\bibitem{WhetstonePartI}
+Whetstone Math,
+\emph{Unbounded-Spin Certificates for Gravitational Dispersion Relations and a Photon Helicity Obstruction},
+companion preprint and archive \code{gravity-swampland-4d-v6} (December 2026).
+
+\bibitem{Weinberg65}
+S.~Weinberg,
+\emph{Infrared Photons and Gravitons},
+Phys.\ Rev.\ \textbf{140} (1965) B516--B524, \href{https://doi.org/10.1103/PhysRev.140.B516}{\code{doi:10.1103/PhysRev.140.B516}}.
+
+\bibitem{Bellazzini25}
+B.~Bellazzini, J.~Berman, G.~Isabella, F.~Riva, M.~Romano, and F.~Sciotti,
+\emph{Positivity with Long--Range Interactions},
+JHEP \textbf{07} (2026) 235, \href{https://arxiv.org/abs/2512.13780v3}{\texttt{arXiv:2512.13780v3}}.
+
+\bibitem{ChangPM25}
+C.-H.~Chang and J.~Parra-Martinez,
+\emph{Graviton loops and negativity},
+JHEP \textbf{08} (2025) 175, \href{https://arxiv.org/abs/2501.17949v2}{\texttt{arXiv:2501.17949v2}}.
+
+\bibitem{FRS26}
+J.~Fernandez, M.~Ruhdorfer, and J.~Serra,
+\emph{Negative running of gravitational positivity},
+JHEP \textbf{06} (2026) 259, \href{https://arxiv.org/abs/2603.15755v2}{\texttt{arXiv:2603.15755v2}}.
+
+\bibitem{Dong26}
+Z.~Dong,
+\emph{Infrared-Finite Positivity Bounds in 4D Gravity},
+\href{https://arxiv.org/abs/2610.19149v2}{\texttt{arXiv:2610.19149v2}} (2026).
+
+\bibitem{Dong26b}
+Z.~Dong,
+\emph{Time Advances and Dispersive Constraints in Dressed Gravitational Scattering},
+\href{https://arxiv.org/abs/2611.14721v1}{\texttt{arXiv:2611.14721v1}} (2026).
+
+\bibitem{RTX26}
+L.~Rodina, A.~Tokareva, and Y.~Xu,
+\emph{The Real EFThedron: A Moment Geometry for the Nonperturbative S-Matrix},
+\href{https://arxiv.org/abs/2610.12615v1}{\texttt{arXiv:2610.12615v1}} (2026).
+
+\bibitem{Reehorst26}
+M.~Reehorst,
+\emph{Region bounds, error margins and certified positivity in the numerical conformal bootstrap; Or the first mathematically rigorous bounds on the 3d Ising CFT critical exponents},
+\href{https://arxiv.org/abs/2610.20701v1}{\texttt{arXiv:2610.20701v1}} (2026).
+
+\bibitem{PRTX26}
+G.~Peng, L.~Rodina, A.~Tokareva, and Y.~Xu,
+\emph{Sampling the Graviton Pole and Deprojecting the Swampland},
+\href{https://arxiv.org/abs/2604.15235v1}{\texttt{arXiv:2604.15235v1}} (2026).
+
+\bibitem{PQ26}
+R.~Plestid and P.~Qu\'ilez Lasanta,
+\emph{Partial-wave unitarity and long-range interactions},
+\href{https://arxiv.org/abs/2606.19432v1}{\texttt{arXiv:2606.19432v1}} (2026).
+
+\bibitem{Dore26}
+V.~Dore,
+\emph{Machine-Verified Non-Perturbative Quantum Gravity Bounds from the S-Matrix Bootstrap: Unconditional Spinning 4D Theorems, the Black-Hole Weak Gravity Conjecture, Spinning Kerr Ringdowns, and DESI Cosmology},
+Zenodo (December 2026), \href{https://doi.org/10.5281/zenodo.24944450}{\code{doi:10.5281/zenodo.24944450}}.
+
+\bibitem{Fernandez26}
+J.~Fernandez,
+\emph{Positivity Bounds, Negative Running, and the Weak Gravity Conjecture},
+\href{https://arxiv.org/abs/2611.17408v2}{\texttt{arXiv:2611.17408v2}} (2026).
+
+\bibitem{Beadle24}
+C.~Beadle, G.~Isabella, D.~Perrone, S.~Ricossa, F.~Riva, and F.~Serra,
+\emph{Non-Forward UV/IR Relations},
+\href{https://arxiv.org/abs/2407.02346v1}{\texttt{arXiv:2407.02346v1}} (2024).
+
+\bibitem{Beadle25}
+C.~Beadle, G.~Isabella, D.~Perrone, S.~Ricossa, F.~Riva, and F.~Serra,
+\emph{The EFT Bootstrap at Finite $M_{\mathrm{Pl}}$},
+JHEP \textbf{06} (2025) 209, \href{https://arxiv.org/abs/2501.18465v1}{\texttt{arXiv:2501.18465v1}}.
+
+\bibitem{Li23}
+Y.-Z.~Li,
+\emph{Effective field theory bootstrap, large-$N$ $\chi$PT and holographic QCD},
+JHEP \textbf{01} (2024) 072, \href{https://arxiv.org/abs/2310.09698v4}{\texttt{arXiv:2310.09698v4}}.
+
+\bibitem{Pasiecznik25}
+C.~Pasiecznik,
+\emph{Bootstrapping Gravity with Crossing Symmetric Dispersion Relations},
+\href{https://arxiv.org/abs/2506.09884v2}{\texttt{arXiv:2506.09884v2}} (2025).
+
+\bibitem{CHT24}
+S.~Caron-Huot and J.~Tokuda,
+\emph{String loops and gravitational positivity bounds: imprint of light particles at high energies},
+JHEP \textbf{11} (2024) 055, \href{https://arxiv.org/abs/2406.07606v2}{\texttt{arXiv:2406.07606v2}}.
+
+\bibitem{HZ24}
+K.~H\"aring and A.~Zhiboedov,
+\emph{What is the graviton pole made of?},
+\href{https://arxiv.org/abs/2410.21499v1}{\texttt{arXiv:2410.21499v1}} (2024).
+
+\bibitem{DMPS24}
+Z.-Y.~Dong, T.~Ma, A.~Pomarol, and F.~Sciotti,
+\emph{Bootstrapping the Chiral-Gravitational Anomaly},
+JHEP \textbf{05} (2025) 114, \href{https://arxiv.org/abs/2411.14422v2}{\texttt{arXiv:2411.14422v2}}.
+
+\bibitem{Adams06}
+A.~Adams, N.~Arkani-Hamed, S.~Dubovsky, A.~Nicolis, and R.~Rattazzi,
+\emph{Causality, analyticity and an IR obstruction to UV completion},
+JHEP \textbf{10} (2006) 014, \href{https://arxiv.org/abs/hep-th/0602178}{\texttt{hep-th/0602178}}.
+
+\bibitem{Alberte20}
+L.~Alberte, C.~de~Rham, S.~Jaitly, and A.~J.~Tolley,
+\emph{Positivity bounds and the massless spin-2 pole},
+Phys.\ Rev.\ D \textbf{102} (2020) 125023, \href{https://arxiv.org/abs/2007.12667}{\texttt{arXiv:2007.12667}}.
+
+\bibitem{Tokuda20}
+J.~Tokuda, K.~Aoki, and S.~Hirano,
+\emph{Gravitational positivity bounds},
+JHEP \textbf{11} (2020) 054, \href{https://arxiv.org/abs/2007.15009}{\texttt{arXiv:2007.15009}}.
+
+\bibitem{CHMRSD21}
+S.~Caron-Huot, D.~Maz\'a\v{c}, L.~Rastelli, and D.~Simmons-Duffin,
+\emph{Sharp boundaries for the swampland},
+JHEP \textbf{07} (2021) 110, \href{https://arxiv.org/abs/2102.08951}{\texttt{arXiv:2102.08951}}.
+
+\bibitem{BKZ21}
+Z.~Bern, D.~Kosmopoulos, and A.~Zhiboedov,
+\emph{Gravitational Effective Field Theory Islands, Low-Spin Dominance, and the Four-Graviton Amplitude},
+J.\ Phys.\ A \textbf{54} (2021) 344002, \href{https://arxiv.org/abs/2103.12728}{\texttt{arXiv:2103.12728}}.
+
+\bibitem{CLPS22}
+S.~Caron-Huot, Y.-Z.~Li, J.~Parra-Martinez, and D.~Simmons-Duffin,
+\emph{Causality constraints on corrections to Einstein gravity},
+JHEP \textbf{05} (2023) 122, \href{https://arxiv.org/abs/2201.06602}{\texttt{arXiv:2201.06602}}.
+
+\bibitem{HMRV22}
+J.~Henriksson, B.~McPeak, F.~Russo, and A.~Vichi,
+\emph{Bounding violations of the weak gravity conjecture},
+JHEP \textbf{08} (2022) 184, \href{https://arxiv.org/abs/2203.08164}{\texttt{arXiv:2203.08164}}.
+
+\bibitem{HZ22}
+K.~H\"aring and A.~Zhiboedov,
+\emph{Gravitational Regge bounds},
+SciPost Phys.\ \textbf{16} (2024) 034, \href{https://arxiv.org/abs/2202.08280}{\texttt{arXiv:2202.08280}}.
+
+\bibitem{AK72}
+G.~Auberson and N.~N.~Khuri,
+\emph{Rigorous parametric dispersion representation with three-channel symmetry},
+Phys.\ Rev.\ D \textbf{6} (1972) 2953.
+
+\bibitem{SZ21}
+A.~Sinha and A.~Zahed,
+\emph{Crossing Symmetric Dispersion Relations in QFTs},
+Phys.\ Rev.\ Lett.\ \textbf{126} (2021) 181601, \href{https://arxiv.org/abs/2012.04877}{\texttt{arXiv:2012.04877}}.
+
+\bibitem{Siegel35}
+C.~L.~Siegel,
+\emph{\"Uber Gitterpunkte in convexen K\"orpern und ein damit zusammenh\"angendes Extremalproblem},
+Acta Math.\ \textbf{65} (1935) 307--323.
+
+\bibitem{Rudin70}
+W.~Rudin,
+\emph{An extension theorem for positive-definite functions},
+Duke Math.\ J.\ \textbf{37} (1970) 49--53, \href{https://doi.org/10.1215/S0012-7094-70-03706-3}{\code{doi:10.1215/S0012-7094-70-03706-3}}.
+
+\bibitem{Gorbachev00}
+D.~V.~Gorbachev,
+\emph{Extremal problem for entire functions of exponential spherical type, connected with the Levenshtein bound on the sphere packing density in $\R^n$},
+Izv.\ Tul.\ Gos.\ Univ.\ Ser.\ Mat.\ Mekh.\ Inform.\ \textbf{6} (2000) 71--78.
+
+\bibitem{Gorbachev01}
+D.~V.~Gorbachev,
+\emph{An extremal problem for periodic functions with supports in the ball},
+Math.\ Notes \textbf{69} (2001) 313--319.
+
+\bibitem{KR03}
+M.~N.~Kolountzakis and S.~Gy.~R\'ev\'esz,
+\emph{On a problem of Tur\'an about positive definite functions},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{131} (2003) 3423--3430, \href{https://arxiv.org/abs/math/0204086}{\texttt{arXiv:math/0204086}}.
+
+\bibitem{Manov24}
+A.~D.~Manov,
+\emph{An extremal problem for positive definite functions with support in a ball},
+Sb.\ Math.\ \textbf{215} (2024) 920--931, \href{https://doi.org/10.4213/sm10006e}{\texttt{doi:10.4213/sm10006e}}.
+
+\bibitem{GM26}
+D.~V.~Gorbachev and A.~D.~Manov,
+\emph{Siegel--Sz\'asz extremal problem for a power weight},
+Sb.\ Math.\ \textbf{217}(3) (2026) 342--368, \href{https://doi.org/10.4213/sm10268e}{\texttt{doi:10.4213/sm10268e}}.
+
+\bibitem{Szego75}
+G.~Szeg\H{o},
+\emph{Orthogonal Polynomials},
+4th ed., Amer.\ Math.\ Soc.\ Colloq.\ Publ.\ Vol.~23, Providence, RI (1975).
+
+\bibitem{Lorch84}
+L.~Lorch,
+\emph{Inequalities for ultraspherical polynomials and the gamma function},
+J.\ Approx.\ Theory \textbf{40} (1984) 115--120, \href{https://doi.org/10.1016/0021-9045(84)90020-0}{\code{doi:10.1016/0021-9045(84)90020-0}}.
+
+\bibitem{Lohoefer98}
+G.~Loh\"ofer,
+\emph{Inequalities for the associated Legendre functions},
+J.\ Approx.\ Theory \textbf{95} (1998) 178--193.
+
+\bibitem{AKS10}
+V.~A.~Antonov, K.~V.~Kholshevnikov, and V.~Sh.~Shaidulin,
+\emph{Estimating the derivative of the Legendre polynomial},
+Vestnik St.\ Petersburg Univ.\ Math.\ \textbf{43} (2010) 191--197, \href{https://doi.org/10.3103/S1063454110040011}{\texttt{doi:10.3103/S1063454110040011}}.
+
+\end{thebibliography}
+
+\end{document}

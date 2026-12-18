@@ -1,0 +1,283 @@
+{
+  "schema": "whetstone-publication-manifest/v1",
+  "bundle": "gravity-1loop-4d-zero-eir-v9",
+  "title": "Zero-E_IR All-Spin Certificates for One-Loop Infrared-Finite Four-Dimensional Gravitational Positivity",
+  "author": "Whetstone Math",
+  "contact": "whetstone@outside-context.dev",
+  "ai_assistance": "Analytical derivations, exact-rational certificate search, the standalone Lean 4 library (EftGrav4DStripped1Loop), the Python 3 verification suite (verify.py), and manuscript drafting were produced primarily via AI-assisted mathematical research workflows under human direction and oversight. Independent line-by-line human verification of every analytic step has not been performed; all mathematical claims rest solely on the explicit proofs in paper/main.pdf and the independently reproducible Lean 4 and exact-rational certificates.",
+  "date": "2026-12",
+  "platform": "multi-core Linux workstation (CPU-only)",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "lean_package": "EftGrav4DStripped1Loop",
+  "lean_files": 28,
+  "lean_loc": 8198,
+  "lean_loc_part2_new": 5060,
+  "lean_loc_part1_shared_core": 3138,
+  "audited_declarations": 50,
+  "audited_public_declarations": 1096,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "negative_suite_cases": 64,
+  "quadrature_cross_check_sectors": 6,
+  "file_count": 51,
+  "files": [
+    {
+      "path": "BUILD_RECEIPT.log",
+      "bytes": 5101,
+      "sha256": "b745442a6addcb5629f8be1c2b9f9f33d83385973690dd6c1f8f7fa338befbec"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "4951995b4467224c11bade2f4159f5fb3b102254ea2db810830410a7f0e1a1ec"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13613,
+      "sha256": "ae2906221cfed876363a417b4f0d993ba7368f779a1fbf26284fa0beb0bd85f6"
+    },
+    {
+      "path": "THEOREM_MAP.json",
+      "bytes": 15934,
+      "sha256": "598803df175e92e7b2e2b9e4332178e7824208fa39de11a4c42b79409255ccc7"
+    },
+    {
+      "path": "assets/overview.png",
+      "bytes": 172615,
+      "sha256": "1a30ca0104b929588f3162185187efd07d43c98a10cea93a375eb47c1dd5c8bb"
+    },
+    {
+      "path": "certs/cert_stripped_grav4h_1loop.json",
+      "bytes": 206058,
+      "sha256": "2fe3810204cf773d09ba362816bb2ae7468469831fdb0f40720700132f1ed654"
+    },
+    {
+      "path": "certs/cert_stripped_grav4h_1loop_imp.json",
+      "bytes": 851373,
+      "sha256": "6fd5194e1f91ab2957f5f88d81de44cc520d1e10831afa6e80ff0e3fa0d9286c"
+    },
+    {
+      "path": "certs/cert_stripped_photon_1loop.json",
+      "bytes": 207846,
+      "sha256": "c9f40a32d66605901fe5e7fab78616d8a3d029600af12e7f41e02234acbee534"
+    },
+    {
+      "path": "certs/cert_stripped_photon_1loop_imp.json",
+      "bytes": 783576,
+      "sha256": "63d455a39c7aab983dd1878d82a39ee9e79298ee8fefa877b8cf8422ab897545"
+    },
+    {
+      "path": "certs/cert_stripped_scalar_fixedt.json",
+      "bytes": 83327,
+      "sha256": "178f73596fc4be9e26fae5169fa5752b74c19e2ef7012b70302ac3804d5cabd8"
+    },
+    {
+      "path": "certs/cert_stripped_scalar_stu.json",
+      "bytes": 11022635,
+      "sha256": "faa5441fa2787fadc8850731064124c7b81e304258e42b8c1b4d002229e27a79"
+    },
+    {
+      "path": "cross_check_quadrature.py",
+      "bytes": 13924,
+      "sha256": "19de1ea3ff1ac762a9425a15158e398ecc36ef92d03a707d0ef8b7636feaccf5"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/AlgebraicTools.lean",
+      "bytes": 56417,
+      "sha256": "dac1017e8774ea8717611d94615e37074f7f741b6bea5951fd36a3c2f56e3b46"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/AnalyticCore4D.lean",
+      "bytes": 47705,
+      "sha256": "c58e6e8583e90a59c7c099be4ef51305342554370e659af87a80a0c306b43038"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/AnalyticCoreEM4D.lean",
+      "bytes": 10345,
+      "sha256": "52c399d87570180e61b8791426e04b0aa1e10599b8a88ad330f4c4c8412206b3"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/AnalyticCoreSTU.lean",
+      "bytes": 8266,
+      "sha256": "a90017fafd197df2a586552412e8207a80450fe1ae73b50897b1918981aa015c"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/AxiomAudit.lean",
+      "bytes": 4867,
+      "sha256": "c2d8f7c5fb848ee25cb611766e509c29b24d1ea238564be5bbaaa12336cea2fa"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/Kernel.lean",
+      "bytes": 46132,
+      "sha256": "fbdd82a94f41eb4abe8c8799e37df48b6bf77f478af4abb9de19b4b42909d4e9"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedGrav4h1Loop.lean",
+      "bytes": 148595,
+      "sha256": "cb5a92e099a4610a78d2093a78ebf72cd17630086fa9651a394bca562e858c32"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedPhoton1Loop.lean",
+      "bytes": 145960,
+      "sha256": "0d630c774c1daf8610af08da2e941f6f2f987536fcb9e8af24116c0512e36c36"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarFixedT.lean",
+      "bytes": 58122,
+      "sha256": "68e55f7bd451387d66804218a438600dc3d040b321b350e68781f6982b4d0469"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTU.lean",
+      "bytes": 12639,
+      "sha256": "fd2f9b3316f8c5346712f469dd4c45153897dc8b5415131a2644bd08592c4dbf"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUBase.lean",
+      "bytes": 5066,
+      "sha256": "79d2b577da25005a2385af783bca1bff0e19ad4968e77591216a8079ec5a390f"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_0.lean",
+      "bytes": 42558,
+      "sha256": "e5e2191c6bbd487a4dc5e0b5bc87c485fc49dd943e5b5f45aa0355ab29643943"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_1.lean",
+      "bytes": 159484,
+      "sha256": "5d0be7ccaa5708719aaab11f7acce91e376c3e3f9c1f04544167d02409611b62"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_10.lean",
+      "bytes": 251943,
+      "sha256": "72fcf44f55abefac9b0a6b554eb9b35405e58dff8a470162e7e637b0e034de5f"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_11.lean",
+      "bytes": 253773,
+      "sha256": "e244ce5628ef65487e4ea843411bdc814723b3067c39ff10eba021074a98c894"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_12.lean",
+      "bytes": 254749,
+      "sha256": "c379e2fae93e5c7bb19ccce9a52a5f7ac2a6a244b288858bc16f5753259263e7"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_13.lean",
+      "bytes": 265066,
+      "sha256": "56ca2f2195aa353911e089fdaa717dcea37035be77b0d47318a4f3b2eb3d76ff"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_14.lean",
+      "bytes": 127751,
+      "sha256": "bcf74a3b21db561660eb4f05bf50bfbd659a8a7acffd1cada95f59e6097aec37"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_2.lean",
+      "bytes": 229646,
+      "sha256": "40948d393f62e3fce315ebe90b27e57341e9d523d90db5330e9fe4d168330d1a"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_3.lean",
+      "bytes": 229253,
+      "sha256": "e8d519d8db843164c41a6246f7d5fa636c527c07ad012727ead67a12dfc3be65"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_4.lean",
+      "bytes": 245951,
+      "sha256": "d301ea8525f0472ebd9f28c3d04df8934dee22c8b0f7fcad59c725cf77be1550"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_5.lean",
+      "bytes": 245791,
+      "sha256": "cafb43a86a64100408af5882125bfd5858338fb2a05a95cac542806add248ee5"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_6.lean",
+      "bytes": 246885,
+      "sha256": "c6eff2144d3fe11e907f1ec7daa9eb37ef85be904792c4810e695c5f35ceabe8"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_7.lean",
+      "bytes": 249087,
+      "sha256": "7b1afa7de8b3e6900f5bc8a4c0b83e373e9840a74865a78f024f45fcfdb4cec1"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_8.lean",
+      "bytes": 252142,
+      "sha256": "852063ad2863d1aaf4d7c5614ce1939dcdb0c5462e37805cd6ac25ee23a51529"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg1_9.lean",
+      "bytes": 251596,
+      "sha256": "9f000ef031277fa11af066bc2aa3684b7729cf22c3314de04a10b36dee1022a0"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop/StrippedScalarSTUReg3.lean",
+      "bytes": 55807,
+      "sha256": "103a8bffd260e3d16df15e52947871b6f7b6a5f542104cc1a6b4ca4827002537"
+    },
+    {
+      "path": "lean/EftGrav4DStripped1Loop.lean",
+      "bytes": 460,
+      "sha256": "d212dd1dd1393b9ae04017a8162ba3061b45c179d70b4ac044a4d5f3c4a1b644"
+    },
+    {
+      "path": "lean/lake-manifest.json",
+      "bytes": 154,
+      "sha256": "fcbc6091761c6772fc4e0d4f83f6e750085e18da17f8aa36e44876c5e74ed497"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 140,
+      "sha256": "0f4fa133c8c79b7edd0e39e052223c6fcd1ad6de37fabe026b574f741e013420"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    {
+      "path": "paper/figs/fig1_stu_scalar_positivity.pdf",
+      "bytes": 80056,
+      "sha256": "fdbe44d69e4e18b1934643b699637dbd360f1d7b3a304951a6846c2f1ea17606"
+    },
+    {
+      "path": "paper/figs/fig2_sector_bounds_comparison.pdf",
+      "bytes": 68005,
+      "sha256": "dddbd97b8a62fa493c67c25dff816d4975108ccd09ec4b21495cc8e10787c280"
+    },
+    {
+      "path": "paper/generate_figs.py",
+      "bytes": 11217,
+      "sha256": "9e4df171f28f77e2a35ab11f65e0a3978d02ef3a500203f0280e2bdd48a56d70"
+    },
+    {
+      "path": "paper/main.pdf",
+      "bytes": 932503,
+      "sha256": "c5d9713fff1d1df7602500893da52b2132acd83358b157f68f37fc7b2d48cd71"
+    },
+    {
+      "path": "paper/main.tex",
+      "bytes": 144079,
+      "sha256": "67bc2230c7527405fea220e1dbb2ecb4eb060a66a35f2bd804c3d5edbb3d6e53"
+    },
+    {
+      "path": "scripts/audit_bellazzini_c3.py",
+      "bytes": 18787,
+      "sha256": "57ad992c6e61b13864bc957a92172562fc3dd4e6955d0d4383ff0206e8ec4e74"
+    },
+    {
+      "path": "test_verify_negative.py",
+      "bytes": 26246,
+      "sha256": "f8283ba40c0d25feda24b4f1f8e6d052f8e3d3e139eb9fb1c2a0cabc3d283ce4"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 83771,
+      "sha256": "f437034de728e0d5cf26b647a5a0a9f0110c8137bb1af68b83b346584867f0a8"
+    }
+  ]
+}

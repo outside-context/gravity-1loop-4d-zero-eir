@@ -1,0 +1,6 @@
+name = "EftGrav4DStripped1Loop"
+version = "0.1.0"
+defaultTargets = ["EftGrav4DStripped1Loop"]
+
+[[lean_lib]]
+name = "EftGrav4DStripped1Loop"

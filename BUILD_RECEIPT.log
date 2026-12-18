@@ -1,0 +1,50 @@
+=== CLEAN BUILD & VERIFICATION RECEIPT (gravity-1loop-4d-zero-eir-v9) ===
+Date (UTC): 2026-12-18
+Platform: [platform redacted]
+Lean Toolchain: leanprover/lean4:v4.36.0
+Package: EftGrav4DStripped1Loop (28 Lean files, 8,198 LOC = 5,060 Part II + 3,138 shared Part I core, zero external dependencies)
+
+[1] Standalone Lean build (frozen v7/v8 receipt; `lean/` and `certs/` are 100% byte-identical to v7 and v8):
+  Build completed successfully (58 jobs).
+  info: EftGrav4DStripped1Loop/AxiomAudit.lean:21:0: [AXIOM GATE PASSED] All 50 audited theorems + ALL 1096 EftGrav4DStripped1Loop.* declarations verified: 0 sorry, 0 native_decide, strictly standard axioms.
+  Errors: 0, Warnings: 0
+
+[2] Independent Python 3 standard-library exact-rational verifier (`python3 -B -O verify.py`, fresh v9 run; includes pinned 27-file Lean package inventory incl. `AxiomAudit.lean`):
+  [PASS] Manov/Rudin/KR exact eikonal floor verified: F(0) >= 64/3, zeta_imp >= 32/3, C_phi >= 64 (exact attainment verified).
+  [PASS] cert_stripped_scalar_fixedt.json: zeta=1005487/185624 (5.416794), E_IR=0, J0=60, RegI=125 ints, RegII+III verified.
+  [PASS] cert_stripped_photon_1loop.json: zeta=137317/25126 (5.465136), E_IR=0, J0=66, RegI=303 ints, RegII+III verified.
+  [PASS] cert_stripped_grav4h_1loop.json: zeta=947455/169194 (5.599814), E_IR=0, J0=72, RegI=285 ints, RegII+III verified.
+  [PASS] cert_stripped_photon_1loop_imp.json: zeta=2068593/145214 (14.245135), E_IR=0, J0=114, RegI=670 ints, RegII+III verified.
+  [PASS] cert_stripped_grav4h_1loop_imp.json: zeta=1925497/133022 (14.475027), E_IR=0, J0=124, RegI=634 ints, RegII+III verified.
+  [PASS] cert_stripped_scalar_stu.json: C_phi=10651644/163001 (65.347108 < 65.7), E_IR=0, l0=580, b0=109, RegI=4681 ints (max_eps_m=4.4165e-11), RegII+III (4 strips, 18 boxes) verified.
+  [PASS] Lean 4.36.0 hygiene + strict literal-def JSON<->Lean sync verified across 4 cert modules (28 .lean files; GDen/GNums/MomLcm + interface bindings, 5394 RegI ints, 7 RegII conservative bounds + root checks, 40 linked RegIII boxes / 2575 matrix rows).
+  [VERIFICATION SUCCEEDED] All exact-rational certificates & Lean sync verified with zero floating-point decision gates and 0 bare asserts.
+  Exit code: 0
+
+[3] Adversarial fault-injection suite (`python3 -B -O test_verify_negative.py`, fresh v9 run):
+  [ADVERSARIAL CORRUPTION SUITE COMPLETED: 64/64 MUTATIONS REJECTED] Every adversarial mutation was rejected cleanly.
+  Exit code: 0
+
+[4] Independent raw 256-node Gauss-Legendre quadrature cross-check (`python3 -B -O cross_check_quadrature.py`, fresh v9 run):
+  [OK] cert_stripped_scalar_fixedt.json: RegI=-2.33e-09 (54 pts, worst=beta0/J=20/x=0.05), RegII min(raw/floor)=1.46x (6 pts), RegIII=-1.77e-07 (72 pts), two-sided |A_int+eps-raw|=2.12e-10
+  [OK] cert_stripped_photon_1loop.json: RegI=-4.68e-11 (75 pts, worst=beta0/J=64/x=0.05), RegII min(raw/floor)=1.43x (12 pts), RegIII=-8.48e-09 (108 pts), two-sided |A_int+eps-raw|=3.55e-10
+  [OK] cert_stripped_grav4h_1loop.json: RegI=-4.70e-11 (63 pts, worst=beta0/J=0/x=0), RegII min(raw/floor)=1.42x (12 pts), RegIII=-2.75e-08 (84 pts), two-sided |A_int+eps-raw|=3.24e-10
+  [OK] cert_stripped_photon_1loop_imp.json: RegI=-6.85e-11 (90 pts, worst=beta0/J=112/x=0.0125), RegII min(raw/floor)=1.50x (12 pts), RegIII=-2.01e-08 (131 pts), two-sided |A_int+eps-raw|=6.68e-10
+  [OK] cert_stripped_grav4h_1loop_imp.json: RegI=-6.84e-11 (81 pts, worst=beta0/J=40/x=0.05), RegII min(raw/floor)=1.50x (12 pts), RegIII=-1.08e-08 (131 pts), two-sided |A_int+eps-raw|=8.15e-10
+  [OK] cert_stripped_scalar_stu.json: RegI=+8.02e-13 (120 pts, worst=l=578/x=0.000527344), RegII min(raw/floor)=8.95x (9 pts), RegIII=-2.73e-10 (216 pts), two-sided |A_int+eps-raw|=2.05e-11 (v-sub verified)
+  ALL 6 REGIONS I-III QUADRATURE CROSS-CHECKS SUCCEEDED.
+  Exit code: 0
+
+[5] Optional 80-digit mpmath audit (`python3 -B scripts/audit_bellazzini_c3.py`, fresh v9 run):
+  [1] Pointwise & |w|=1 Eq. (C.3) contour residuals: |Full-(1-a)| = 7.00e-13 (a=0.25), 3.81e-27 (a=0.50), 1.91e-38 (a=0.75); Line 1 = 0.991667.
+  [2] 2D smeared-arc convergence on physical cutoff |w| = M^6/(M^2+q^2): R(10)=0.638599269823, R(20)=0.808179557776, R(40)=0.90130956139, R(80)=0.949959726318 (coarse vs. refined |Diff| <= 4.36e-11; R(L) -> 1, not 2).
+  [3] Mixed loop Eq. (C.4) direct contour vs. printed Eq. (C.11): +4.092302410336825 vs. -4.092302410336825 (q^2=0.01), +4.479579054559674 vs. -4.479579054559674 (q^2=0.10); smeared g_stu G c_hat_{2,0} = +4.110515268654708 (Eq. C.4) vs. -4.110515268654708 (printed Eq. C.11, also missing M^2 factor); smeared g_stu G c_hat_{3,1} = -0.01728471941279549.
+  [AUDIT PASSED] All 80-digit Remark 3.3, 2D physical-cutoff R(L)->1, and Eq. (C.4)/(C.11) checks succeeded.
+  Exit code: 0
+
+[6] Manuscript compilation (`TZ=UTC SOURCE_DATE_EPOCH=0 pdflatex -interaction=nonstopmode -halt-on-error main.tex`, 3 passes, fresh v9 run):
+  Pages: 25
+  LaTeX warnings: 0
+  Undefined references/citations: 0
+  Overfull/underfull hboxes: 0
+  Figures: 2 (fig1_stu_scalar_positivity.pdf, fig2_sector_bounds_comparison.pdf) + assets/overview.png (150 DPI)

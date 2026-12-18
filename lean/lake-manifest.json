@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "EftGrav4DStripped1Loop",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
